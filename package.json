@@ -1,0 +1,17 @@
+{
+  "name": "multi-vendor-hosting-standard",
+  "version": "1.0.0",
+  "description": "Standardized multi-vendor hosting project layout utilizing the Agent-Cooperative Project Specification (ACPS)",
+  "main": "index.js",
+  "scripts": {
+    "agent:sync": "node .agentic/bin/agent-sync.js",
+    "test": "echo \"Error: no test specified\" && exit 0"
+  },
+  "keywords": [
+    "acps",
+    "agentic",
+    "framework"
+  ],
+  "author": "",
+  "license": "ISC"
+}
