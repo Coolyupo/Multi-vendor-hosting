@@ -10,6 +10,7 @@
  *   node agent-sync.js --agent antigravity
  *   node agent-sync.js --agent codex
  *   node agent-sync.js --agent kiro
+ *   node agent-sync.js --agent grok
  *   node agent-sync.js --agent generic
  *   node agent-sync.js --save
  */
@@ -37,6 +38,10 @@ const AGENT_MAP = {
     src: path.join(configDir, 'kiro', 'KIRO.md'),
     dest: path.join(rootDir, 'KIRO.md')
   },
+  grok: {
+    src: path.join(configDir, 'grok', 'GROK.md'),
+    dest: path.join(rootDir, 'GROK.md')
+  },
   generic: {
     src: path.join(configDir, 'generic', 'instructions.md'),
     dest: path.join(rootDir, 'INSTRUCTIONS.md')
@@ -46,7 +51,7 @@ const AGENT_MAP = {
 function printHelp() {
   console.log(`
 Agent Sync CLI Helper:
-  --agent <name>   Activate and sync configuration for a specific agent (options: claude, antigravity, codex, kiro, generic)
+  --agent <name>   Activate and sync configuration for a specific agent (options: claude, antigravity, codex, kiro, grok, generic)
   --save           Sync changes from active workspace configs back to .agentic/config/
   --clean          Remove all active configurations from root directories
   --help           Print this help menu

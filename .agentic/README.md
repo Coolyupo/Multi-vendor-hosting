@@ -15,6 +15,8 @@ This project adopts the **Agent-Cooperative Project Specification (ACPS)**. It i
 │   ├── claude/             # Configurations for Claude Code (e.g. CLAUDE.md)
 │   ├── antigravity/        # Configurations for Antigravity (e.g. AGENTS.md)
 │   ├── codex/              # Configurations for Codex (root AGENTS.md)
+│   ├── kiro/               # Configurations for Kiro (root KIRO.md)
+│   ├── grok/               # Configurations for Grok Build (root GROK.md)
 │   └── generic/            # System instructions for other LLMs
 ├── phases/                 # Feature phases (Phase 0 MVP, Phase 1, Phase 2, etc.)
 │   ├── template/           # Templates for initializing a new phase
@@ -82,10 +84,12 @@ To prevent agents from blocking each other on shared modules:
 
 Different agents use different hidden configurations. To activate an agent, run:
 ```bash
-npm run agent:sync -- --agent <claude|antigravity|codex|generic>
+npm run agent:sync -- --agent <claude|antigravity|codex|kiro|grok|generic>
 ```
-This mounts the appropriate environment instructions to the root folder (e.g., placing `CLAUDE.md` or Codex's `AGENTS.md` in the root).
+This mounts the appropriate environment instructions to the root folder (e.g., placing `CLAUDE.md`, Codex's `AGENTS.md`, or Grok's `GROK.md` in the root).
 To sync modified configurations back, run:
 ```bash
 npm run agent:sync -- --save
 ```
+
+Grok additionally auto-loads every `*.md` file under `.grok/rules/` even when `GROK.md` is not the active root mount. Keep `.grok/rules/GROK.md` in sync with `.agentic/config/grok/GROK.md`.

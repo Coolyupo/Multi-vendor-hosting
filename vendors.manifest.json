@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "apps": [
+    {
+      "id": "icloud-label",
+      "name": "iCloud Photo Date Scanner & Labeler",
+      "rootDir": "icloud-label",
+      "language": "python",
+      "entrypoint": "icloud-label/icloud_labeler.py",
+      "testCommand": "icloud-label/.venv/bin/python -m pytest icloud-label/tests",
+      "envExample": "icloud-label/.env.example"
+    }
+  ]
+}
