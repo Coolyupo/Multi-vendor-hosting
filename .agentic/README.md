@@ -86,10 +86,10 @@ Different agents use different hidden configurations. To activate an agent, run:
 ```bash
 npm run agent:sync -- --agent <claude|antigravity|codex|kiro|grok|generic>
 ```
-This mounts the appropriate environment instructions to the root folder (e.g., placing `CLAUDE.md`, Codex's `AGENTS.md`, or Grok's `GROK.md` in the root).
+This mounts the appropriate environment instructions to the root folder (e.g., placing `CLAUDE.md` or Codex's `AGENTS.md` in the root).
 To sync modified configurations back, run:
 ```bash
 npm run agent:sync -- --save
 ```
 
-Grok additionally auto-loads every `*.md` file under `.grok/rules/` even when `GROK.md` is not the active root mount. Keep `.grok/rules/GROK.md` in sync with `.agentic/config/grok/GROK.md`.
+Grok additionally auto-loads every `*.md` file under `.grok/rules/` even when `GROK.md` is not the active root mount. Keep `.grok/rules/GROK.md` aligned with `.agentic/config/grok/GROK.md`.
