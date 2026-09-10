@@ -10,6 +10,7 @@ This project adopts the **Agent-Cooperative Project Specification (ACPS)**. It i
 .agentic/
 ├── README.md               # This specification guide
 ├── bin/
+│   ├── acps-status.js      # CLI tool to check task gate & acceptance status
 │   └── agent-sync.js       # Node.js tool to mount agent-specific configurations
 ├── config/                 # Native agent settings files (linked to root when activated)
 │   ├── claude/             # Configurations for Claude Code (e.g. CLAUDE.md)
@@ -27,10 +28,10 @@ This project adopts the **Agent-Cooperative Project Specification (ACPS)**. It i
 └── records/                # Historical records of the development process
     ├── template/           # Step templates for each phase
     │   ├── 01-planning/    # Agent implementation plans
-    │   ├── 02-peer-review/ # Peer reviews between agents
-    │   ├── 03-approval/    # User sign-off decisions
-    │   ├── 04-testing/     # Test outputs and logs
-    │   └── 05-acceptance/  # Acceptance walkthroughs
+    │   ├── 02-peer-review/ # Peer reviews between agents (review-template, review-prompt)
+    │   ├── 03-approval/    # User sign-off decisions (approval-template)
+    │   ├── 04-testing/     # Test outputs and logs (test-report-template)
+    │   └── 05-acceptance/  # Acceptance walkthroughs & acceptance cards
     └── phase-0-mvp/        # Completed and active records for Phase 0
 ```
 
@@ -65,9 +66,12 @@ Every feature phase must progress through the following sequential gates. Docume
 * **Content**: Test suite commands, code coverage metrics, log outputs, and mock verifications.
 
 ### 6. User Acceptance (我驗收)
-* **Goal**: Present the results to the user with a walkthrough of changes and visual media evidence.
-* **Deliverable**: `.agentic/records/phase-X/05-acceptance/walkthrough.md`
-* **Content**: Description of changes, user instructions, relative paths to demo images/videos.
+* **Goal**: Reviewer APPROVED 後，實作 Agent 貼「驗收卡」給使用者；使用者在對話中逐條回覆；實作 Agent 依回覆更新 `sign-off.md`。使用者不需要為了驗收開任何 markdown。
+* **Deliverable**: `03-approval/sign-off.md` 該 task 列的 USER VERIFIED（唯一真相）；`05-acceptance/walkthrough.md` 只放驗收步驟，不放 checkbox。
+* **Content**: 驗收步驟（動作 → 應該看到什麼）、展示媒體或日誌，以及對話中貼出與收錄的驗收卡。
+
+### 🚪 Acceptance Gate (開工閘門)
+接手任何 task 前，必須先執行 `npm run acps:status`（或 `node .agentic/bin/acps-status.js`）。若有「已審查但未驗收」的 task 時不得開工，必須先補貼該 task 的驗收卡拿取回覆並更新 `sign-off.md`。
 
 ---
 

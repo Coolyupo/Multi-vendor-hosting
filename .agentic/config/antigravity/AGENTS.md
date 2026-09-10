@@ -20,4 +20,8 @@ You are Antigravity, participating in a project using the **Agent-Cooperative Pr
    - Keep files clean and maintain Markdown alerts syntax correctly.
    - Use standard relative or workspace links.
 
-# Modified in active development
+## Reviewer Acceptance Rule
+
+- 審查前先跑 `npm run acps:status`（或 `node .agentic/bin/acps-status.js`），並將輸出貼在審查檔最開頭（純資訊，不影響結論）。
+- 不代勾、不落筆驗收：驗收由使用者在對話中回覆、實作 Agent 落筆，Reviewer 不參與。
+

@@ -4,6 +4,7 @@
   "description": "Standardized multi-vendor hosting project layout utilizing the Agent-Cooperative Project Specification (ACPS)",
   "main": "index.js",
   "scripts": {
+    "acps:status": "node .agentic/bin/acps-status.js",
     "agent:sync": "node .agentic/bin/agent-sync.js",
     "test": "echo \"Error: no test specified\" && exit 0"
   },

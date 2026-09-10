@@ -29,3 +29,7 @@ Task: [Task ID]
 - Branches: [XX]%
 - Functions: [XX]%
 - Lines: [XX]%
+
+---
+
+驗收狀態：見 03-approval/sign-off.md 的 task-00X 列

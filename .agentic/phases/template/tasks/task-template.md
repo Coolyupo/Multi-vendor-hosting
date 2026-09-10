@@ -21,6 +21,10 @@
   - [ ] Validate mock and actual components
 - [ ] **Handover**
   - [ ] Create walkthrough report
+  - [ ] 05-acceptance/walkthrough.md 追加本 task 的驗收步驟
+  - [ ] 貼驗收卡給使用者（格式見 records/template/05-acceptance/acceptance-card-template.md）
+
+驗收狀態：見 03-approval/sign-off.md 的本 task 列
 
 ---
 
