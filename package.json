@@ -1,17 +1,23 @@
 {
   "name": "multi-vendor-hosting-standard",
-  "version": "1.0.0",
-  "description": "Standardized multi-vendor hosting project layout utilizing the Agent-Cooperative Project Specification (ACPS)",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "Standardized multi-agent collaboration workflow utilizing the Dual-Track Agent-Cooperative Project Specification (ACPS)",
   "scripts": {
     "acps:status": "node .agentic/bin/acps-status.js",
+    "acps:test": "node --test .agentic/bin/acps-status.test.js .agentic/bin/agent-sync.test.js",
     "agent:sync": "node .agentic/bin/agent-sync.js",
-    "test": "echo \"Error: no test specified\" && exit 0"
+    "agent:skills": "node .agentic/bin/agent-sync.js --skills",
+    "test": "node --test .agentic/bin/acps-status.test.js .agentic/bin/agent-sync.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "keywords": [
     "acps",
     "agentic",
-    "framework"
+    "multi-agent",
+    "coding-agents",
+    "workflow"
   ],
   "author": "",
   "license": "ISC"

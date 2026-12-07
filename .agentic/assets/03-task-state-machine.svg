@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 410" width="1160" height="410">
+  <defs>
+    <marker id="stBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="stGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="stRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <marker id="stAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="1156" height="406" rx="16" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+
+  <text x="32" y="38" fill="#f8fafc" font-family="-apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif" font-size="18" font-weight="700">ACPS 任務狀態機與「關卡自動退關／失效」保護機制</text>
+  <text x="32" y="60" fill="#94a3b8" font-family="-apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif" font-size="12.5">三關勾選僅存於 sign-off.md 代表「當前版本」狀態；任何後續改碼或擴界都會觸發紅線退關重審，歷史決策表則只追加不覆寫</text>
+
+  <!-- Main Happy Path Row (Y = 140..204) -->
+  <g font-family="'JetBrains Mono', Consolas, monospace" text-anchor="middle">
+    <!-- PLANNING -->
+    <rect x="32" y="142" width="136" height="64" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="100" y="170" fill="#7dd3fc" font-size="12.5" font-weight="700">PLANNING</text>
+    <text x="100" y="190" fill="#94a3b8" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">調查 Git 與寫 Plan</text>
+
+    <!-- AWAITING_PLAN_APPROVAL -->
+    <rect x="204" y="142" width="194" height="64" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <text x="301" y="168" fill="#fbbf24" font-size="11.5" font-weight="700">AWAITING_PLAN_APPROVAL</text>
+    <text x="301" y="189" fill="#cbd5e1" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">等使用者簽核 + 指派</text>
+
+    <!-- IN_PROGRESS -->
+    <rect x="444" y="142" width="152" height="64" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="520" y="168" fill="#7dd3fc" font-size="12.5" font-weight="700">IN_PROGRESS</text>
+    <text x="520" y="189" fill="#a7f3d0" font-size="10.5">[x] APPROVED</text>
+
+    <!-- AWAITING_REVIEW -->
+    <rect x="640" y="142" width="164" height="64" rx="10" fill="#1e293b" stroke="#c084fc" stroke-width="2"/>
+    <text x="722" y="168" fill="#d8b4fe" font-size="12" font-weight="700">AWAITING_REVIEW</text>
+    <text x="722" y="189" fill="#cbd5e1" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">獨立審 git diff</text>
+
+    <!-- AWAITING_ACCEPTANCE -->
+    <rect x="848" y="142" width="176" height="64" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+    <text x="936" y="168" fill="#6ee7b7" font-size="11.5" font-weight="700">AWAITING_ACCEPTANCE</text>
+    <text x="936" y="189" fill="#a7f3d0" font-size="10.5">[x] REVIEWED + 驗收卡</text>
+
+    <!-- CLOSED / DONE -->
+    <rect x="1056" y="142" width="76" height="64" rx="10" fill="rgba(34,197,94,0.18)" stroke="#22c55e" stroke-width="2.2"/>
+    <text x="1094" y="168" fill="#4ade80" font-size="12.5" font-weight="800">CLOSED</text>
+    <text x="1094" y="188" fill="#bbf7d0" font-size="10.5">**DONE**</text>
+  </g>
+
+  <!-- Optional AWAITING_ASSIGNMENT top branch -->
+  <rect x="334" y="76" width="176" height="40" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-dasharray="4 2" stroke-width="1.5"/>
+  <text x="422" y="94" text-anchor="middle" fill="#fcd34d" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700">AWAITING_ASSIGNMENT</text>
+  <text x="422" y="109" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="10">已核可 Plan 但未指派人選</text>
+  <path d="M 345 142 L 365 116" fill="none" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#stAmber)"/>
+  <path d="M 475 116 L 495 142" fill="none" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#stAmber)"/>
+
+  <!-- Forward Arrows -->
+  <line x1="168" y1="174" x2="200" y2="174" stroke="#38bdf8" stroke-width="2" marker-end="url(#stBlue)"/>
+  <line x1="398" y1="174" x2="440" y2="174" stroke="#34d399" stroke-width="2" marker-end="url(#stGreen)"/>
+  <line x1="596" y1="174" x2="636" y2="174" stroke="#38bdf8" stroke-width="2" marker-end="url(#stBlue)"/>
+  <line x1="804" y1="174" x2="844" y2="174" stroke="#34d399" stroke-width="2" marker-end="url(#stGreen)"/>
+  <line x1="1024" y1="174" x2="1052" y2="174" stroke="#34d399" stroke-width="2.2" marker-end="url(#stGreen)"/>
+
+  <!-- CHANGES_REQUESTED Box (Bottom Right) -->
+  <rect x="652" y="266" width="212" height="58" rx="10" fill="rgba(239,68,68,0.1)" stroke="#f87171" stroke-width="2"/>
+  <text x="758" y="290" text-anchor="middle" fill="#fca5a5" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">CHANGES_REQUESTED</text>
+  <text x="758" y="310" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">修正程式 + 覆測 → 必須重新獨立複審</text>
+
+  <!-- Invalidation / Rollback Loops -->
+  <!-- 1. Plan Revision -->
+  <path d="M 250 206 C 250 242, 120 242, 120 208" fill="none" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#stAmber)"/>
+  <text x="185" y="252" text-anchor="middle" fill="#fcd34d" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">要求改 Plan (vN+1)</text>
+
+  <!-- 2. Scope Expansion during IN_PROGRESS -->
+  <path d="M 505 206 C 505 278, 310 278, 310 208" fill="none" stroke="#f87171" stroke-width="1.8" marker-end="url(#stRed)"/>
+  <text x="410" y="288" text-anchor="middle" fill="#fca5a5" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11" font-weight="600">擴大範圍 / 改契約：清除勾選退回重審</text>
+
+  <!-- 3. Reviewer REQUEST_CHANGES -->
+  <path d="M 722 206 L 722 262" fill="none" stroke="#f87171" stroke-width="1.8" marker-end="url(#stRed)"/>
+  <text x="680" y="240" text-anchor="end" fill="#fca5a5" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">Review 退回</text>
+
+  <!-- 4. Re-submit from CHANGES_REQUESTED to AWAITING_REVIEW -->
+  <path d="M 776 266 L 776 208" fill="none" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#stBlue)"/>
+  <text x="784" y="240" fill="#7dd3fc" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">覆測送複審</text>
+
+  <!-- 5. Acceptance Failed or Post-Review Code Edit -->
+  <path d="M 936 206 C 936 295, 895 295, 868 295" fill="none" stroke="#f87171" stroke-width="1.8" marker-end="url(#stRed)"/>
+  <text x="985" y="264" text-anchor="middle" fill="#fca5a5" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11" font-weight="600">驗收未過 / 審後又改碼</text>
+  <text x="985" y="280" text-anchor="middle" fill="#fca5a5" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="10.5">(清除 REVIEWED 重審)</text>
+
+  <!-- 6. Reopen Closed Task -->
+  <path d="M 1094 206 C 1094 352, 540 352, 540 208" fill="none" stroke="#f87171" stroke-dasharray="5 3" stroke-width="1.6" marker-end="url(#stRed)"/>
+  <text x="820" y="368" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">原範圍重開：保留舊結案紀錄，清除當前 REVIEWED / USER VERIFIED / DONE</text>
+
+  <!-- Side States Badge -->
+  <rect x="32" y="334" width="440" height="48" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+  <text x="48" y="354" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700">旁支狀態：BLOCKED | ON_HOLD | CANCELLED</text>
+  <text x="48" y="372" fill="#94a3b8" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">實際阻礙用 BLOCKED；使用者裁示暫緩/取消用 ON_HOLD / CANCELLED（取消不標 DONE）</text>
+</svg>

@@ -1,49 +1,30 @@
 # Kiro CLI Environment Guidelines (ACPS)
 
-This project follows the **Agent-Cooperative Project Specification (ACPS)**. Kiro operates as a collaborative development partner within this multi-agent framework.
+This project follows the **Agent-Cooperative Project Specification (ACPS)** for multi-agent engineering.
 
-## Build and Test Commands
+## 1. Dual-Track Workflow & Startup Protocol
 
-- **Lint**: `npm run lint` (or project equivalent)
-- **Test**: `npm test` or `npm run test`
-- **Build**: `npm run build`
-- **Agent Sync**: `npm run agent:sync -- --save` (Syncs changes to KIRO.md back to `.agentic/config/kiro/KIRO.md`)
+Read `.agentic/README.md` (and `.agentic/maintenance/README.md` when in Maintenance Track) plus `.agentic/skills/acps-session/SKILL.md` before changing project files.
 
-## Development Flow
+- **Phase Track (`phases/phase-X/`)**: Staged milestone development using `phases/phase-X/spec.md` contracts and phase-level `records/phase-X/03-approval/sign-off.md`.
+- **Maintenance Track (`maintenance/`)**: Ongoing post-phase feature/bugfix development (`task-M001`, `task-M002`…), using per-task isolated records under `.agentic/records/maintenance/task-MNNN/` without new numbered Phases or Phase SPECs.
 
-1. **Planning First**:
-   - Read `.agentic/README.md` and the active phase spec at `.agentic/phases/phase-X/spec.md`.
-   - Write implementation plan to `.agentic/records/phase-X/01-planning/kiro-plan.md`.
-   - Wait for user sign-off in `.agentic/records/phase-X/03-approval/sign-off.md` before modifying code.
+## 2. Mandatory Git Baseline & Pre-Phase Commit Gate
 
-2. **Parallel Development**:
-   - Treat the phase `spec.md` as the contract for shared interfaces, types, and schemas.
-   - If a dependency is unfinished, implement mocks that follow the documented contract — don't block on other agents.
-   - Only modify files explicitly assigned to your task in `phases/phase-X/tasks/`.
+- **Pre-Phase Commit Reminder**: Before starting any **new Phase** or transitioning from Phase Track to **Maintenance Track**, check `git status` and **remind the user to perform a `git commit` first** to ensure zero version drift and safe rollback.
+- **Git Reference**: Use `git rev-parse HEAD`, `git status`, and `git diff` to record starting baselines, preserve unrelated worktree edits, and verify diffs for testing and review. Leave `git commit`, `git push`, and destructive resets to the user unless explicitly requested.
 
-3. **Verification & Handoff**:
-   - Run tests and log results in `.agentic/records/phase-X/04-testing/report.md`.
-   - Prepare acceptance walkthrough at `.agentic/records/phase-X/05-acceptance/walkthrough.md`.
+## 3. Core Lifecycle Gates
 
-## Code Style
+1. **Planning**: Write an implementation plan ending with `<!-- planning complete -->` (in Maintenance Track, initialize task, plan, and unsigned `sign-off.md` from `.agentic/maintenance/template/`).
+2. **User Approval & Assignment**: **Only the user approves plans and assigns the implementing Agent.** Wait for both approval and assignment (`[x] APPROVED` in `03-approval/sign-off.md`) before modifying product code.
+3. **Implementation & Testing**: Edit strictly within approved Target Files (single writer per shared file; mock unfinished dependencies per contract). Run the affected module's documented checks and write `04-testing/<agent>-report*.md`.
+4. **Independent Code Review**: Submit `02-peer-review/review-request*.md` (`<!-- review complete -->`). **Another Agent who did not implement the task** performs code review against `git diff` and test evidence, outputting `path:line` Major/Minor findings, `APPROVED` or `REQUEST_CHANGES`, and `<!-- review complete -->`. Post-review code/test edits invalidate `REVIEWED`.
+5. **Acceptance Card & Closure**: After review approval, save `05-acceptance/acceptance-card.md` and `walkthrough.md`, pasting a 3–5 item observable Acceptance Card at the end of your reply. Record `[x] USER VERIFIED` and `· **DONE**` in `sign-off.md` only after explicit user real-machine confirmation.
 
-- Match the project's existing conventions (language, framework, formatting).
-- Prefer focused, reversible edits. Verify with the repository's documented commands.
-- Keep responses concise. Use plain text for prose, code blocks for code.
-- Default to action for well-scoped tasks; plan before multi-file or unfamiliar changes.
+## 4. Kiro Conventions
 
-## Self-Review Checklist
-
-Before requesting approval, verify:
-- [ ] Plan stays within assigned file boundaries
-- [ ] Interfaces match the phase spec
-- [ ] Mocks (if any) follow the contract
-- [ ] No overlapping edits with other agents
-
-## Acceptance
-
-- 接手任何 task 前先跑 `npm run acps:status`；有已審查未驗收的 task，先貼該 task 的驗收卡、拿到回覆寫進 `sign-off.md`，才能開工。
-- 每個 task 的最後一則訊息以驗收卡結尾（格式見 `records/template/05-acceptance/acceptance-card-template.md`）。
-- 使用者在對話中回覆後，由你更新 `sign-off.md`；你不判定驗收是否通過，但由你落筆（「不代勾」指判定權在使用者，動作由 Agent 落筆）。
-- 驗收 checkbox 只存在於 `sign-off.md`；不要在其他檔案新增。
-
+- Check status via `npm run acps:status` (Maintenance default), `-- task-M001`, or `-- phase-0-mvp`.
+- Match existing language, framework, and formatting conventions; prefer focused, reversible edits.
+- Keep gate checkboxes solely in `03-approval/sign-off.md`.
+- If root `KIRO.md` is edited, run `npm run agent:sync -- --save`.

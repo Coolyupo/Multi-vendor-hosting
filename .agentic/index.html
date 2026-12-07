@@ -1,0 +1,3005 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACPS Files Record</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-tertiary: #334155;
+      --bg-elevated: #1e293b;
+      --bg-hover: rgba(148, 163, 184, 0.12);
+      --bg-active: rgba(56, 189, 248, 0.16);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --border: #334155;
+      --code-bg: #0b1120;
+      --code-border: #1e293b;
+      --inline-code-bg: rgba(56, 189, 248, 0.14);
+      --inline-code-text: #7dd3fc;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, Monaco, monospace;
+      --content-font-size: 16px;
+    }
+
+    html.light {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --bg-tertiary: #e2e8f0;
+      --bg-elevated: #ffffff;
+      --bg-hover: rgba(15, 23, 42, 0.06);
+      --bg-active: rgba(2, 132, 199, 0.12);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --border: #e2e8f0;
+      --code-bg: #0f172a;
+      --code-border: #1e293b;
+      --inline-code-bg: #f1f5f9;
+      --inline-code-text: #0369a1;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      line-height: 1.6;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      height: 56px;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .folder-status {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+
+    .topbar-center {
+      flex: 1;
+      max-width: 480px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-trigger:hover {
+      border-color: var(--accent);
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: var(--text-secondary);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #fff;
+    }
+
+    .btn-icon {
+      padding: 6px 9px;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Left Sidebar */
+    .sidebar-left {
+      width: 310px;
+      background-color: var(--bg-secondary);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: width 0.2s ease, transform 0.2s ease;
+      overflow: hidden;
+    }
+
+    .sidebar-left.collapsed {
+      width: 0;
+      border-right: none;
+    }
+
+    .sidebar-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg-primary);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .sidebar-tab {
+      flex: 1;
+      text-align: center;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: all 0.15s;
+    }
+
+    .sidebar-tab.active {
+      background-color: var(--bg-secondary);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .sidebar-toolbar {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sidebar-filter {
+      flex: 1;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .sidebar-filter:focus {
+      border-color: var(--accent);
+    }
+
+    .tree-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 6px 24px 6px;
+    }
+
+    /* Folder & File Tree Items */
+    .tree-folder {
+      margin-bottom: 2px;
+    }
+
+    .tree-folder-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: background 0.12s;
+    }
+
+    .tree-folder-header:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .tree-folder-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .tree-chevron {
+      display: inline-block;
+      font-size: 10px;
+      width: 14px;
+      text-align: center;
+      color: var(--text-secondary);
+      transition: transform 0.15s ease;
+    }
+
+    .tree-folder.collapsed > .tree-folder-header .tree-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .tree-folder.collapsed > .tree-folder-children {
+      display: none;
+    }
+
+    .tree-folder-children {
+      padding-left: 14px;
+      border-left: 1px solid var(--border);
+      margin-left: 13px;
+      margin-top: 2px;
+    }
+
+    .tree-count {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-primary);
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+
+    .tree-file {
+      display: flex;
+      flex-direction: column;
+      margin: 1px 0;
+    }
+
+    .tree-file-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text-secondary);
+      transition: all 0.12s;
+      line-height: 1.35;
+    }
+
+    .tree-file-row:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .tree-file-row.active {
+      background-color: var(--bg-active);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tree-file-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tree-file-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tree-file-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tree-file-headings {
+      padding-left: 20px;
+      margin: 2px 0 4px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tree-heading-link {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 3px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-left: 2px solid transparent;
+    }
+
+    .tree-heading-link:hover {
+      color: var(--accent);
+      background: var(--bg-hover);
+      border-left-color: var(--accent);
+    }
+
+    /* Center Content Area */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: var(--bg-primary);
+    }
+
+    .reading-progress {
+      height: 3px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      width: 0%;
+      transition: width 0.1s ease;
+      flex-shrink: 0;
+    }
+
+    .breadcrumb-bar {
+      padding: 10px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-secondary);
+      background-color: var(--bg-primary);
+      flex-shrink: 0;
+      gap: 12px;
+    }
+
+    .breadcrumb-path {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .breadcrumb-seg {
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .breadcrumb-seg:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .breadcrumb-current {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .content-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px 40px 80px 40px;
+      scroll-behavior: smooth;
+    }
+
+    .content-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      font-size: var(--content-font-size);
+    }
+
+    /* Right TOC Sidebar */
+    .sidebar-right {
+      width: 250px;
+      background-color: var(--bg-secondary);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-right.collapsed {
+      width: 0;
+      border-left: none;
+    }
+
+    .toc-header {
+      padding: 12px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toc-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 24px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-item {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      padding: 5px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      border-left: 2px solid transparent;
+      line-height: 1.35;
+      transition: all 0.12s;
+      word-break: break-word;
+    }
+
+    .toc-item:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-hover);
+    }
+
+    .toc-item.active {
+      color: var(--accent);
+      background-color: var(--bg-active);
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toc-level-1 { padding-left: 8px; font-weight: 600; }
+    .toc-level-2 { padding-left: 14px; }
+    .toc-level-3 { padding-left: 26px; font-size: 12px; }
+    .toc-level-4 { padding-left: 36px; font-size: 11.5px; }
+
+    .mermaid-diagram {
+      padding: 20px 16px;
+      background-color: var(--bg-secondary);
+      overflow-x: auto;
+      display: flex;
+      justify-content: center;
+    }
+    .mermaid-diagram svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .md-img-box {
+      display: block;
+      margin: 18px 0 24px 0;
+      text-align: center;
+    }
+    .md-diagram-img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      cursor: zoom-in;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .md-diagram-img:hover {
+      border-color: var(--accent);
+    }
+
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 250;
+      cursor: zoom-out;
+    }
+    .img-lightbox.open {
+      display: flex;
+    }
+    .img-lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      background: #0f172a;
+    }
+
+    /* Markdown Typography */
+    .markdown-body h1,
+    .markdown-body h2,
+    .markdown-body h3,
+    .markdown-body h4 {
+      color: var(--text-primary);
+      font-weight: 700;
+      line-height: 1.3;
+      scroll-margin-top: 20px;
+      position: relative;
+    }
+
+    .markdown-body h1 {
+      font-size: 1.9em;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .markdown-body h2 {
+      font-size: 1.4em;
+      margin-top: 32px;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .markdown-body h3 {
+      font-size: 1.15em;
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+
+    .markdown-body h4 {
+      font-size: 1em;
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+
+    .heading-anchor {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 8px;
+      font-size: 0.8em;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    .markdown-body h1:hover .heading-anchor,
+    .markdown-body h2:hover .heading-anchor,
+    .markdown-body h3:hover .heading-anchor {
+      opacity: 1;
+    }
+
+    .markdown-body p {
+      margin-bottom: 14px;
+    }
+
+    .markdown-body ul,
+    .markdown-body ol {
+      margin-bottom: 16px;
+      padding-left: 24px;
+    }
+
+    .markdown-body li {
+      margin-bottom: 6px;
+    }
+
+    .markdown-body li > ul,
+    .markdown-body li > ol {
+      margin-top: 6px;
+      margin-bottom: 6px;
+    }
+
+    .markdown-body a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(56, 189, 248, 0.4);
+      transition: all 0.15s;
+    }
+
+    .markdown-body a:hover {
+      border-bottom-style: solid;
+      color: var(--accent-hover);
+    }
+
+    .markdown-body code:not(pre code) {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background-color: var(--inline-code-bg);
+      color: var(--inline-code-text);
+      padding: 2px 6px;
+      border-radius: 5px;
+      word-break: break-word;
+    }
+
+    .code-block-wrapper {
+      position: relative;
+      margin: 16px 0 20px 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: var(--code-bg);
+    }
+
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 14px;
+      background-color: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .copy-code-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .copy-code-btn:hover {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    .markdown-body pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    .markdown-body blockquote {
+      border-left: 4px solid var(--accent);
+      background-color: var(--bg-secondary);
+      padding: 10px 16px;
+      margin: 16px 0;
+      border-radius: 0 8px 8px 0;
+      color: var(--text-secondary);
+    }
+
+    .markdown-body blockquote.alert-important {
+      border-left-color: #a855f7;
+    }
+    .markdown-body blockquote.alert-warning {
+      border-left-color: var(--warning);
+    }
+    .markdown-body blockquote.alert-caution {
+      border-left-color: var(--danger);
+    }
+    .markdown-body blockquote.alert-tip {
+      border-left-color: var(--success);
+    }
+
+    .alert-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 22px 0;
+      font-size: 0.94em;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+      border: 1px solid var(--border);
+      padding: 9px 13px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .markdown-body th {
+      background-color: var(--bg-secondary);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .markdown-body tr:nth-child(even) td {
+      background-color: rgba(148, 163, 184, 0.04);
+    }
+
+    .markdown-body hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 28px 0;
+    }
+
+    /* Syntax Highlighting Colors */
+    .tok-comment { color: #64748b; font-style: italic; }
+    .tok-string { color: #86efac; }
+    .tok-key { color: #7dd3fc; }
+    .tok-cmd { color: #f472b6; font-weight: 600; }
+    .tok-flag { color: #fcd34d; }
+    .tok-num { color: #c4b5fd; }
+
+    /* Welcome / Dropzone Card */
+    .welcome-box {
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      padding: 44px 32px;
+      text-align: center;
+      background-color: var(--bg-secondary);
+      margin: 20px auto;
+      max-width: 680px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .welcome-box.dragover {
+      border-color: var(--accent);
+      background-color: var(--bg-active);
+    }
+
+    .welcome-icon {
+      font-size: 48px;
+      margin-bottom: 14px;
+    }
+
+    .welcome-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .welcome-desc {
+      color: var(--text-secondary);
+      font-size: 14px;
+      max-width: 520px;
+      margin: 0 auto 24px auto;
+    }
+
+    .welcome-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Index Dashboard & Generator View */
+    .index-dashboard {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .index-folder-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .index-folder-header {
+      padding: 12px 18px;
+      background-color: rgba(148, 163, 184, 0.06);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .index-file-list {
+      divide-y: 1px solid var(--border);
+    }
+
+    .index-file-item {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background 0.12s;
+    }
+
+    .index-file-item:last-child {
+      border-bottom: none;
+    }
+
+    .index-file-item:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .index-file-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .index-file-name {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 14.5px;
+    }
+
+    .index-file-path {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .index-File-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .heading-chip {
+      font-size: 11.5px;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .heading-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Search Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 8vh;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .search-modal {
+      width: 92%;
+      max-width: 680px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 80vh;
+    }
+
+    .search-input-bar {
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-size: 16px;
+    }
+
+    .search-results {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+
+    .search-result-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .search-result-item:hover,
+    .search-result-item.selected {
+      background-color: var(--bg-active);
+    }
+
+    .search-result-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .search-result-path {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .search-result-snippet {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    mark {
+      background-color: rgba(250, 204, 21, 0.28);
+      color: #fde047;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    html.light mark {
+      background-color: #fef08a;
+      color: #854d0e;
+    }
+
+    /* Prev / Next Navigation Footer */
+    .doc-nav-footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .doc-nav-card {
+      border: 1px solid var(--border);
+      background-color: var(--bg-secondary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .doc-nav-card:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-hover);
+    }
+
+    .doc-nav-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .doc-nav-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .sidebar-right {
+        display: none;
+      }
+      .content-scroll {
+        padding: 20px 18px 60px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn btn-icon" id="toggleLeftSidebarBtn" title="切換左側目錄欄 (Ctrl+B)">☰</button>
+      <div class="brand" id="brandHomeBtn" title="回到自動索引總覽">
+        <span class="brand-badge">DOCS</span>
+        <span>ACPS Files Record</span>
+      </div>
+      <span class="folder-status" id="folderStatusBadge">尚未載入資料夾</span>
+    </div>
+
+    <div class="topbar-center">
+      <button class="search-trigger" id="openSearchBtn">
+        <span>🔍 全文與標題索引搜尋 (檔案、H1~H4、內文)...</span>
+        <span class="kbd">Ctrl + K</span>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <button class="btn btn-primary" id="pickDirBtn" title="選擇文件根目錄（如 .agentic 或專案目錄）">📂 開啟文件資料夾</button>
+      <button class="btn" id="rescanBtn" style="display:none;" title="重新掃描目前資料夾">🔄 重新掃描</button>
+      <button class="btn" id="indexDashboardBtn" title="檢視與產生全目錄索引">🗂️ 索引總覽</button>
+      <button class="btn btn-icon" id="fontSizeBtn" title="切換字體大小">A+</button>
+      <button class="btn btn-icon" id="themeToggleBtn" title="切換深色 / 淺色主題">🌙</button>
+      <button class="btn btn-icon" id="toggleRightSidebarBtn" title="切換右側章節大綱">📑</button>
+      <input type="file" id="fallbackDirInput" webkitdirectory directory multiple style="display:none;" />
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Left Sidebar -->
+    <aside class="sidebar-left" id="sidebarLeft">
+      <div class="sidebar-tabs">
+        <button class="sidebar-tab active" data-tab="tree" id="tabTreeBtn">📁 資料夾樹</button>
+        <button class="sidebar-tab" data-tab="headings" id="tabHeadingsBtn">📑 標題總索引</button>
+      </div>
+      <div class="sidebar-toolbar">
+        <input type="text" class="sidebar-filter" id="sidebarFilterInput" placeholder="過濾檔案或標題..." />
+        <button class="btn btn-icon" id="expandCollapseAllBtn" title="全部展開 / 收合">↕</button>
+      </div>
+      <div class="tree-container" id="sidebarContent">
+        <div style="padding: 20px 12px; color: var(--text-muted); font-size: 13px; text-align: center;">
+          請點擊上方「📂 開啟文件資料夾」<br/>或將資料夾（如 <code>.agentic</code>）直接拖曳至此視窗
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-area" id="mainDropZone">
+      <div class="reading-progress" id="readingProgress"></div>
+      <div class="breadcrumb-bar" id="breadcrumbBar">
+        <div class="breadcrumb-path" id="breadcrumbPath">
+          <span>🏠 Files</span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <label style="font-size:12px; display:flex; align-items:center; gap:4px; cursor:pointer;" title="同時顯示目錄內的 .yaml / .yml 設定檔">
+            <input type="checkbox" id="includeYamlToggle" checked /> 包含 YAML 檔
+          </label>
+        </div>
+      </div>
+
+      <div class="content-scroll" id="contentScroll">
+        <div class="content-inner" id="contentInner">
+          <!-- Initial Welcome View -->
+          <div class="welcome-box" id="welcomeBox">
+            <div class="welcome-icon">📚</div>
+            <div class="welcome-title">ACPS Files Record</div>
+            <p class="welcome-desc">
+              自動遞迴讀取所選資料夾底下所有子目錄（如 <code>phases/</code>、<code>maintenance/</code>、<code>records/</code>、<code>config/</code>、<code>skills/</code> 等），解析各篇文件的 H1~H4 標題、建立章節索引與即時全文搜尋，並支援一鍵產生／匯出 Markdown 索引檔。
+            </p>
+            <div class="welcome-actions">
+              <button class="btn btn-primary" id="welcomePickDirBtn">📂 選擇文件資料夾 (推薦)</button>
+              <button class="btn" id="welcomeFallbackBtn">📁 相容模式選取資料夾</button>
+              <button class="btn" id="restoreLastDirBtn" style="display:none;">⚡ 重新載入上次資料夾</button>
+            </div>
+            <p style="margin-top: 16px; font-size: 12px; color: var(--text-muted);">
+              💡 提示：也可以直接把檔案總管中的 <strong><code>.agentic</code> 或專案資料夾</strong> 拖曳到這個網頁視窗中！
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right TOC Sidebar -->
+    <aside class="sidebar-right" id="sidebarRight">
+      <div class="toc-header">
+        <span>本頁大綱 (TOC)</span>
+        <span id="tocCountBadge" class="tree-count">0</span>
+      </div>
+      <div class="toc-list" id="tocList">
+        <div style="padding: 12px; font-size: 12px; color: var(--text-muted);">
+          開啟文件後將自動提取 H1 ~ H4 標題大綱
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Full-Text & Heading Search Modal -->
+  <div class="modal-backdrop" id="searchModalBackdrop">
+    <div class="search-modal">
+      <div class="search-input-bar">
+        <span>🔍</span>
+        <input type="text" class="search-input" id="globalSearchInput" placeholder="搜尋檔名、H1~H4 標題或內文關鍵字 (例如: spec, sign-off, review, task-M001, APPROVED)..." autocomplete="off" />
+        <span class="kbd" id="closeSearchModalBtn" style="cursor:pointer;">ESC</span>
+      </div>
+      <div class="search-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Image Zoom Lightbox -->
+  <div class="img-lightbox" id="imgLightbox" title="點擊任意處或按 ESC 關閉">
+    <img id="imgLightboxTarget" src="" alt="" />
+  </div>
+
+  <script>
+    /******************************************************************
+     * State Management & Directory Ignore Rules
+     ******************************************************************/
+    const state = {
+      rootName: 'Files',
+      dirHandle: null,
+      files: [],          // Array of { path, folder, name, ext, title, content, headings: [{level, text, id, line}], size }
+      fileMap: new Map(), // path -> file object
+      assetMap: new Map(), // path -> Blob ObjectURL for local .svg/.png/.jpg/.webp/.gif
+      currentPath: null,  // currently viewing file path or '__INDEX__'
+      sidebarTab: 'tree', // 'tree' | 'headings'
+      sidebarFilter: '',
+      includeYaml: true,
+      allFoldersCollapsed: false,
+      collapsedFolders: new Set(),
+      fontSizeIndex: 1,   // 0: 14.5px, 1: 16px, 2: 18px
+      searchSelectedIndex: 0,
+      lastSearchResults: []
+    };
+
+    const FONT_SIZES = ['14.5px', '16px', '18px'];
+
+    // Skip heavy build/VCS directories while allowing ACPS dot-directories (.agentic, .agents, .claude, .grok, .kiro)
+    const IGNORED_DIRS = new Set([
+      '.git', '.hg', '.svn', 'node_modules', '.venv', 'venv',
+      '__pycache__', 'dist', 'build', '.next', '_tmp', '.idea', '.vscode'
+    ]);
+
+    function shouldIgnoreDir(dirName) {
+      return IGNORED_DIRS.has(dirName);
+    }
+
+    function shouldIncludeFile(fileName) {
+      if (!fileName || fileName.startsWith('.')) return false;
+      const parts = fileName.split('.');
+      if (parts.length < 2) return false;
+      const ext = parts.pop().toLowerCase();
+      return ext === 'md' || ext === 'markdown' || ext === 'yaml' || ext === 'yml';
+    }
+
+    function isImageAsset(fileName) {
+      if (!fileName || fileName.startsWith('.')) return false;
+      const parts = fileName.split('.');
+      if (parts.length < 2) return false;
+      const ext = parts.pop().toLowerCase();
+      return ext === 'svg' || ext === 'png' || ext === 'jpg' || ext === 'jpeg' || ext === 'gif' || ext === 'webp';
+    }
+
+    function clearAssetUrls() {
+      for (const url of state.assetMap.values()) {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      }
+      state.assetMap.clear();
+    }
+
+    async function createAssetBlobUrl(file, name) {
+      const ext = name.split('.').pop().toLowerCase();
+      if (ext === 'svg') {
+        const buf = await file.arrayBuffer();
+        return URL.createObjectURL(new Blob([buf], { type: 'image/svg+xml' }));
+      }
+      return URL.createObjectURL(file);
+    }
+
+    /******************************************************************
+     * IndexedDB for remembering the last opened directory handle
+     ******************************************************************/
+    const DB_NAME = 'acps_files_record_db';
+    const STORE_NAME = 'handles';
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          req.result.createObjectStore(STORE_NAME);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveDirHandle(handle) {
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(handle, 'lastDir');
+      } catch (e) {
+        // Ignore if browser restricts IndexedDB on file://
+      }
+    }
+
+    async function getSavedDirHandle() {
+      try {
+        const db = await openDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get('lastDir');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    /******************************************************************
+     * Heading & Slug Utilities
+     ******************************************************************/
+    function slugify(text) {
+      return text
+        .toLowerCase()
+        .replace(/[`*~_]/g, '')
+        .replace(/[^\w\u4e00-\u9fa5\- ]+/g, '')
+        .trim()
+        .replace(/\s+/g, '-') || 'section';
+    }
+
+    function extractMetadataAndHeadings(content, fileName, ext) {
+      if (ext === 'yaml' || ext === 'yml') {
+        const firstComment = content.split(/\r?\n/).find(l => l.trim().startsWith('#'));
+        const title = firstComment ? `${fileName} (${firstComment.replace(/^#+\s*/, '').trim()})` : fileName;
+        return { title, headings: [] };
+      }
+
+      const lines = content.split(/\r?\n/);
+      const headings = [];
+      let inCodeBlock = false;
+      let firstH1 = null;
+      const slugCounts = {};
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (/^\s*```/.test(line)) {
+          inCodeBlock = !inCodeBlock;
+          continue;
+        }
+        if (inCodeBlock) continue;
+
+        const match = line.match(/^(#{1,4})\s+(.+)$/);
+        if (match) {
+          const level = match[1].length;
+          const rawText = match[2].replace(/\s+#+\s*$/, '').trim();
+          const cleanText = rawText.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/`/g, '');
+          let baseSlug = slugify(cleanText);
+          slugCounts[baseSlug] = (slugCounts[baseSlug] || 0) + 1;
+          const id = slugCounts[baseSlug] > 1 ? `${baseSlug}-${slugCounts[baseSlug]}` : baseSlug;
+
+          if (level === 1 && !firstH1) {
+            firstH1 = cleanText;
+          }
+          headings.push({ level, text: cleanText, rawText, id, line: i + 1 });
+        }
+      }
+
+      return {
+        title: firstH1 || fileName.replace(/\.(md|markdown)$/i, ''),
+        headings
+      };
+    }
+
+    /******************************************************************
+     * Directory Scanning (FileSystemAccess API, <input webkitdirectory>, Drag & Drop)
+     ******************************************************************/
+    async function pickDirectoryNative() {
+      if (!('showDirectoryPicker' in window)) {
+        document.getElementById('fallbackDirInput').click();
+        return;
+      }
+      try {
+        const dirHandle = await window.showDirectoryPicker({ mode: 'read' });
+        state.dirHandle = dirHandle;
+        state.rootName = dirHandle.name;
+        await saveDirHandle(dirHandle);
+        await scanFromDirectoryHandle(dirHandle);
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          document.getElementById('fallbackDirInput').click();
+        }
+      }
+    }
+
+    async function scanFromDirectoryHandle(dirHandle) {
+      const rawEntries = [];
+      const rawAssets = [];
+      async function walk(handle, prefix) {
+        for await (const [name, entry] of handle.entries()) {
+          const relPath = prefix ? `${prefix}/${name}` : name;
+          if (entry.kind === 'directory') {
+            if (shouldIgnoreDir(name)) continue;
+            await walk(entry, relPath);
+          } else if (entry.kind === 'file') {
+            if (isImageAsset(name)) {
+              const file = await entry.getFile();
+              const url = await createAssetBlobUrl(file, name);
+              rawAssets.push({ path: relPath, url });
+              continue;
+            }
+            if (!shouldIncludeFile(name)) continue;
+            const ext = name.split('.').pop().toLowerCase();
+            const file = await entry.getFile();
+            const content = await file.text();
+            rawEntries.push({
+              path: relPath,
+              name,
+              ext,
+              content,
+              size: file.size,
+              fileHandle: entry
+            });
+          }
+        }
+      }
+      await walk(dirHandle, '');
+      processLoadedEntries(rawEntries, rawAssets);
+      document.getElementById('rescanBtn').style.display = 'inline-flex';
+      showToast(`✅ 已載入「${state.rootName}」，共 ${state.files.length} 份文件${rawAssets.length ? ` · ${rawAssets.length} 張圖檔` : ''}`);
+    }
+
+    async function handleFallbackFiles(fileList) {
+      const rawEntries = [];
+      const rawAssets = [];
+      let detectedRoot = 'Files';
+
+      for (const file of fileList) {
+        const rawRel = (file.webkitRelativePath || file.name).replace(/\\/g, '/');
+        const parts = rawRel.split('/');
+        if (parts.length > 1) {
+          detectedRoot = parts[0];
+        }
+        const relPath = parts.length > 1 ? parts.slice(1).join('/') : parts[0];
+        const relSegments = relPath.split('/');
+        const name = relSegments[relSegments.length - 1];
+        const dirSegments = relSegments.slice(0, -1);
+
+        if (dirSegments.some(seg => shouldIgnoreDir(seg))) continue;
+        if (isImageAsset(name)) {
+          const url = await createAssetBlobUrl(file, name);
+          rawAssets.push({ path: relPath, url });
+          continue;
+        }
+        if (!shouldIncludeFile(name)) continue;
+
+        const ext = name.split('.').pop().toLowerCase();
+        const content = await file.text();
+        rawEntries.push({
+          path: relPath,
+          name,
+          ext,
+          content,
+          size: file.size
+        });
+      }
+
+      state.rootName = detectedRoot;
+      processLoadedEntries(rawEntries, rawAssets);
+      showToast(`✅ 已載入「${state.rootName}」，共 ${state.files.length} 份文件${rawAssets.length ? ` · ${rawAssets.length} 張圖檔` : ''}`);
+    }
+
+    function processLoadedEntries(rawEntries, rawAssets = []) {
+      clearAssetUrls();
+      for (const asset of rawAssets) {
+        state.assetMap.set(asset.path, asset.url);
+      }
+      state.files = [];
+      state.fileMap.clear();
+
+      rawEntries.sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true, sensitivity: 'base' }));
+
+      for (const item of rawEntries) {
+        const slashIdx = item.path.lastIndexOf('/');
+        const folder = slashIdx >= 0 ? item.path.slice(0, slashIdx) : '';
+        const { title, headings } = extractMetadataAndHeadings(item.content, item.name, item.ext);
+        const fileObj = {
+          path: item.path,
+          folder,
+          name: item.name,
+          ext: item.ext,
+          title,
+          content: item.content,
+          headings,
+          size: item.size,
+          fileHandle: item.fileHandle || null
+        };
+        state.files.push(fileObj);
+        state.fileMap.set(item.path, fileObj);
+      }
+
+      updateFolderBadge();
+      renderSidebar();
+
+      if (state.currentPath && state.fileMap.has(state.currentPath)) {
+        openFile(state.currentPath);
+      } else {
+        renderIndexDashboard();
+      }
+    }
+
+    function getVisibleFiles() {
+      return state.files.filter(f => {
+        if (!state.includeYaml && (f.ext === 'yaml' || f.ext === 'yml')) return false;
+        return true;
+      });
+    }
+
+    function updateFolderBadge() {
+      const badge = document.getElementById('folderStatusBadge');
+      const mdCount = state.files.filter(f => f.ext === 'md' || f.ext === 'markdown').length;
+      const yamlCount = state.files.filter(f => f.ext === 'yaml' || f.ext === 'yml').length;
+      badge.textContent = `📁 ${state.rootName} (${mdCount} MD${yamlCount ? ` · ${yamlCount} YAML` : ''})`;
+    }
+
+    /******************************************************************
+     * Sidebar Tree & Heading Index Rendering
+     ******************************************************************/
+    function buildFolderTree(files) {
+      const root = { name: '', path: '', childrenFolders: new Map(), files: [] };
+      for (const file of files) {
+        const parts = file.folder ? file.folder.split('/') : [];
+        let node = root;
+        let curPath = '';
+        for (const part of parts) {
+          curPath = curPath ? `${curPath}/${part}` : part;
+          if (!node.childrenFolders.has(part)) {
+            node.childrenFolders.set(part, {
+              name: part,
+              path: curPath,
+              childrenFolders: new Map(),
+              files: []
+            });
+          }
+          node = node.childrenFolders.get(part);
+        }
+        node.files.push(file);
+      }
+      return root;
+    }
+
+    function countFilesRecursive(folderNode) {
+      let total = folderNode.files.length;
+      for (const child of folderNode.childrenFolders.values()) {
+        total += countFilesRecursive(child);
+      }
+      return total;
+    }
+
+    function renderSidebar() {
+      const container = document.getElementById('sidebarContent');
+      const visibleFiles = getVisibleFiles();
+      const q = state.sidebarFilter.trim().toLowerCase();
+
+      if (visibleFiles.length === 0) {
+        container.innerHTML = `<div style="padding: 20px 12px; color: var(--text-muted); font-size: 13px; text-align: center;">無符合條件的檔案</div>`;
+        return;
+      }
+
+      if (state.sidebarTab === 'tree') {
+        const filtered = q
+          ? visibleFiles.filter(f =>
+              f.path.toLowerCase().includes(q) ||
+              f.title.toLowerCase().includes(q) ||
+              f.headings.some(h => h.text.toLowerCase().includes(q))
+            )
+          : visibleFiles;
+
+        const treeRoot = buildFolderTree(filtered);
+        container.innerHTML = '';
+
+        // Top quick link to Index Overview
+        const overviewRow = document.createElement('div');
+        overviewRow.className = `tree-file-row ${state.currentPath === '__INDEX__' ? 'active' : ''}`;
+        overviewRow.style.marginBottom = '6px';
+        overviewRow.innerHTML = `
+          <span>🗂️</span>
+          <div class="tree-file-info">
+            <div class="tree-file-title">全目錄索引總覽 & 產生器</div>
+            <div class="tree-file-sub">Index Dashboard (${visibleFiles.length} files)</div>
+          </div>
+        `;
+        overviewRow.onclick = () => renderIndexDashboard();
+        container.appendChild(overviewRow);
+
+        // Render root-level files first
+        for (const f of treeRoot.files) {
+          container.appendChild(createFileNodeElement(f, q));
+        }
+
+        // Render nested folders recursively
+        for (const childFolder of treeRoot.childrenFolders.values()) {
+          container.appendChild(createFolderNodeElement(childFolder, q));
+        }
+      } else {
+        // Tab 2: Headings Index across all files
+        container.innerHTML = '';
+        let matchCount = 0;
+
+        for (const file of visibleFiles) {
+          const matchingHeadings = file.headings.filter(h =>
+            !q || h.text.toLowerCase().includes(q) || file.title.toLowerCase().includes(q) || file.path.toLowerCase().includes(q)
+          );
+          if (matchingHeadings.length === 0) continue;
+          matchCount += matchingHeadings.length;
+
+          const group = document.createElement('div');
+          group.style.marginBottom = '10px';
+          group.innerHTML = `
+            <div style="font-size:11.5px; font-weight:700; color:var(--accent); padding:4px 8px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;" class="file-heading-group-title">
+              <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📄 ${escapeHtml(file.title)}</span>
+              <span style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted); margin-left:6px;">${escapeHtml(file.folder || 'root')}</span>
+            </div>
+          `;
+          group.querySelector('.file-heading-group-title').onclick = () => openFile(file.path);
+
+          const hList = document.createElement('div');
+          hList.className = 'tree-file-headings';
+          for (const h of matchingHeadings) {
+            const item = document.createElement('div');
+            item.className = 'tree-heading-link';
+            item.style.paddingLeft = `${(h.level - 1) * 10 + 6}px`;
+            item.textContent = `${'#'.repeat(h.level)} ${h.text}`;
+            item.onclick = () => openFile(file.path, h.id);
+            hList.appendChild(item);
+          }
+          group.appendChild(hList);
+          container.appendChild(group);
+        }
+
+        if (matchCount === 0) {
+          container.innerHTML = `<div style="padding:16px; color:var(--text-muted); font-size:12px; text-align:center;">找不到符合的標題</div>`;
+        }
+      }
+    }
+
+    function createFolderNodeElement(folderNode, filterQuery) {
+      const wrapper = document.createElement('div');
+      const isCollapsed = !filterQuery && state.collapsedFolders.has(folderNode.path);
+      wrapper.className = `tree-folder ${isCollapsed ? 'collapsed' : ''}`;
+
+      const header = document.createElement('div');
+      header.className = 'tree-folder-header';
+      header.innerHTML = `
+        <div class="tree-folder-left">
+          <span class="tree-chevron">▼</span>
+          <span>📂 ${escapeHtml(folderNode.name)}</span>
+        </div>
+        <span class="tree-count">${countFilesRecursive(folderNode)}</span>
+      `;
+      header.onclick = () => {
+        if (wrapper.classList.contains('collapsed')) {
+          wrapper.classList.remove('collapsed');
+          state.collapsedFolders.delete(folderNode.path);
+        } else {
+          wrapper.classList.add('collapsed');
+          state.collapsedFolders.add(folderNode.path);
+        }
+      };
+
+      const childrenContainer = document.createElement('div');
+      childrenContainer.className = 'tree-folder-children';
+
+      for (const childFolder of folderNode.childrenFolders.values()) {
+        childrenContainer.appendChild(createFolderNodeElement(childFolder, filterQuery));
+      }
+      for (const file of folderNode.files) {
+        childrenContainer.appendChild(createFileNodeElement(file, filterQuery));
+      }
+
+      wrapper.appendChild(header);
+      wrapper.appendChild(childrenContainer);
+      return wrapper;
+    }
+
+    function createFileNodeElement(file, filterQuery) {
+      const fileEl = document.createElement('div');
+      fileEl.className = 'tree-file';
+
+      const isActive = state.currentPath === file.path;
+      const icon = (file.ext === 'yaml' || file.ext === 'yml') ? '⚙️' : '📄';
+
+      const row = document.createElement('div');
+      row.className = `tree-file-row ${isActive ? 'active' : ''}`;
+      row.innerHTML = `
+        <span>${icon}</span>
+        <div class="tree-file-info">
+          <div class="tree-file-title" title="${escapeHtml(file.title)}">${escapeHtml(file.title)}</div>
+          <div class="tree-file-sub">${escapeHtml(file.name)}</div>
+        </div>
+      `;
+      row.onclick = () => openFile(file.path);
+      fileEl.appendChild(row);
+
+      // Show sub-headings (H2/H3) when file is active or when searching in sidebar
+      const subHeadings = file.headings.filter(h => h.level >= 2 && h.level <= 3);
+      if ((isActive || filterQuery) && subHeadings.length > 0) {
+        const subBox = document.createElement('div');
+        subBox.className = 'tree-file-headings';
+        for (const h of subHeadings) {
+          if (filterQuery && !h.text.toLowerCase().includes(filterQuery) && !file.title.toLowerCase().includes(filterQuery)) {
+            continue;
+          }
+          const hLink = document.createElement('div');
+          hLink.className = 'tree-heading-link';
+          hLink.style.paddingLeft = h.level === 3 ? '16px' : '6px';
+          hLink.textContent = `${h.level === 2 ? '•' : '◦'} ${h.text}`;
+          hLink.onclick = (e) => {
+            e.stopPropagation();
+            openFile(file.path, h.id);
+          };
+          subBox.appendChild(hLink);
+        }
+        fileEl.appendChild(subBox);
+      }
+
+      return fileEl;
+    }
+
+    /******************************************************************
+     * Self-Contained GFM Markdown Parser & Syntax Highlighter
+     ******************************************************************/
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightCode(code, lang) {
+      let html = escapeHtml(code);
+      const l = (lang || '').toLowerCase();
+
+      if (l === 'yaml' || l === 'yml') {
+        return html.split('\n').map(line => {
+          if (/^\s*#/.test(line)) return `<span class="tok-comment">${line}</span>`;
+          return line.replace(/^(\s*-?\s*)([a-zA-Z0-9_.\-/:]+)(:)(.*)$/, (_, pre, key, colon, rest) => {
+            let coloredRest = rest.replace(/(#.*)$/, '<span class="tok-comment">$1</span>');
+            coloredRest = coloredRest.replace(/(&quot;.*?&quot;|'.*?')/g, '<span class="tok-string">$1</span>');
+            coloredRest = coloredRest.replace(/\b(true|false|null|\d+)\b/g, '<span class="tok-num">$1</span>');
+            return `${pre}<span class="tok-key">${key}</span>${colon}${coloredRest}`;
+          });
+        }).join('\n');
+      }
+
+      if (l === 'bash' || l === 'sh' || l === 'shell') {
+        return html.split('\n').map(line => {
+          if (/^\s*#/.test(line)) return `<span class="tok-comment">${line}</span>`;
+          let out = line;
+          out = out.replace(/(&quot;.*?&quot;|'.*?')/g, '<span class="tok-string">$1</span>');
+          out = out.replace(/\b(node|npm|npx|pnpm|yarn|git|python|uv|pytest|ruff|vitest|docker|cd|ls|cat|grep|awk|sed|chmod|chown|head|tail)\b/g, '<span class="tok-cmd">$1</span>');
+          out = out.replace(/(\s)(--?[a-zA-Z0-9\-_]+)/g, '$1<span class="tok-flag">$2</span>');
+          return out;
+        }).join('\n');
+      }
+
+      return html;
+    }
+
+    function parseInlineMarkdown(text) {
+      const codeSpans = [];
+      let processed = text.replace(/`([^`]+)`/g, (_, code) => {
+        const idx = codeSpans.length;
+        codeSpans.push(`<code>${escapeHtml(code)}</code>`);
+        return `\u0000CODE${idx}\u0000`;
+      });
+
+      processed = escapeHtml(processed);
+
+      // Images: ![alt](src) - parsed BEFORE regular links!
+      processed = processed.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
+        return `<span class="md-img-box"><img src="" alt="${alt}" data-md-img="${src}" class="md-diagram-img" title="點擊放大檢視：${alt}" /></span>`;
+      });
+
+      // Links: [label](href)
+      processed = processed.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+        return `<a href="${href}" data-md-link="${href}">${label}</a>`;
+      });
+
+      // Bold & Italic
+      processed = processed.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      processed = processed.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+      // Restore inline code spans
+      processed = processed.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => codeSpans[Number(idx)]);
+
+      return processed;
+    }
+
+    function renderMarkdown(md, headingsMeta) {
+      // Strip HTML comments (e.g., <!-- planning complete --> / <!-- review complete -->) or render subtly
+      const lines = md.split(/\r?\n/);
+      let html = '';
+      let i = 0;
+      let headingIdx = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+
+        // 0. Completion Marker Badge (ACPS convention)
+        const markerMatch = line.match(/^\s*<!--\s*(planning complete|review complete)\s*-->\s*$/i);
+        if (markerMatch) {
+          html += `<div style="margin-top:18px;"><span style="display:inline-block;font-family:var(--font-mono);font-size:11.5px;padding:3px 10px;border-radius:999px;background:rgba(34,197,94,0.14);color:#4ade80;border:1px solid rgba(34,197,94,0.35);">✓ ${escapeHtml(markerMatch[1].toLowerCase())}</span></div>`;
+          i++;
+          continue;
+        }
+
+        // Skip generic multi-line HTML comments
+        if (/^\s*<!--/.test(line)) {
+          while (i < lines.length && !/-->/.test(lines[i])) {
+            i++;
+          }
+          i++;
+          continue;
+        }
+
+        // 1. Fenced Code Block
+        const fenceMatch = line.match(/^\s*```(\S*)\s*$/);
+        if (fenceMatch) {
+          const lang = fenceMatch[1] || 'text';
+          const codeLines = [];
+          i++;
+          while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) {
+            codeLines.push(lines[i]);
+            i++;
+          }
+          i++; // skip closing ```
+          const rawCode = codeLines.join('\n');
+          const encodedCode = encodeURIComponent(rawCode);
+          if (lang.toLowerCase() === 'mermaid') {
+            html += `
+              <div class="code-block-wrapper mermaid-wrapper">
+                <div class="code-block-header">
+                  <span>📊 mermaid 圖表</span>
+                  <div style="display:flex;gap:6px;">
+                    <button class="copy-code-btn toggle-mermaid-btn">🔀 檢視原始碼</button>
+                    <button class="copy-code-btn" data-code="${encodedCode}">📋 複製內容</button>
+                  </div>
+                </div>
+                <div class="mermaid-diagram" data-mermaid-src="${encodedCode}"></div>
+                <pre class="mermaid-source" style="display:none;"><code>${escapeHtml(rawCode)}</code></pre>
+              </div>
+            `;
+            continue;
+          }
+          html += `
+            <div class="code-block-wrapper">
+              <div class="code-block-header">
+                <span>${escapeHtml(lang)}</span>
+                <button class="copy-code-btn" data-code="${encodedCode}">📋 複製內容</button>
+              </div>
+              <pre><code>${highlightCode(rawCode, lang)}</code></pre>
+            </div>
+          `;
+          continue;
+        }
+
+        // 2. Horizontal Rule
+        if (/^\s*([-*_]){3,}\s*$/.test(line)) {
+          html += '<hr />';
+          i++;
+          continue;
+        }
+
+        // 3. Heading (H1~H4)
+        const hMatch = line.match(/^(#{1,4})\s+(.+)$/);
+        if (hMatch) {
+          const level = hMatch[1].length;
+          const rawText = hMatch[2].replace(/\s+#+\s*$/, '').trim();
+          const hMeta = headingsMeta && headingsMeta[headingIdx] ? headingsMeta[headingIdx] : { id: slugify(rawText) };
+          headingIdx++;
+          html += `<h${level} id="${hMeta.id}">${parseInlineMarkdown(rawText)}<a class="heading-anchor" href="#${hMeta.id}" data-anchor="${hMeta.id}">#</a></h${level}>`;
+          i++;
+          continue;
+        }
+
+        // 4. GFM Table
+        if (line.includes('|') && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(lines[i + 1])) {
+          const parseRow = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+          const headers = parseRow(line);
+          i += 2; // skip header and separator
+          let tableHtml = '<table><thead><tr>';
+          for (const h of headers) {
+            tableHtml += `<th>${parseInlineMarkdown(h)}</th>`;
+          }
+          tableHtml += '</tr></thead><tbody>';
+
+          while (i < lines.length && lines[i].includes('|') && lines[i].trim() !== '') {
+            const cells = parseRow(lines[i]);
+            tableHtml += '<tr>';
+            for (let c = 0; c < headers.length; c++) {
+              tableHtml += `<td>${parseInlineMarkdown(cells[c] || '')}</td>`;
+            }
+            tableHtml += '</tr>';
+            i++;
+          }
+          tableHtml += '</tbody></table>';
+          html += tableHtml;
+          continue;
+        }
+
+        // 5. Blockquote & GitHub Alerts
+        if (/^\s*>\s?/.test(line)) {
+          const quoteLines = [];
+          while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+            quoteLines.push(lines[i].replace(/^\s*>\s?/, ''));
+            i++;
+          }
+          const alertMatch = quoteLines[0] && quoteLines[0].match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$/i);
+          if (alertMatch) {
+            const kind = alertMatch[1].toLowerCase();
+            const body = quoteLines.slice(1).filter(l => l.trim() !== '');
+            html += `<blockquote class="alert-${kind}"><div class="alert-title">${escapeHtml(alertMatch[1].toUpperCase())}</div>${body.map(l => `<p>${parseInlineMarkdown(l)}</p>`).join('')}</blockquote>`;
+          } else {
+            html += `<blockquote>${quoteLines.filter(l => l.trim() !== '').map(l => `<p>${parseInlineMarkdown(l)}</p>`).join('')}</blockquote>`;
+          }
+          continue;
+        }
+
+        // 6. Lists (Unordered / Ordered, supporting nested indentation)
+        if (/^\s*([-*+]|\d+\.)\s+/.test(line)) {
+          const listLines = [];
+          while (i < lines.length && (
+            /^\s*([-*+]|\d+\.)\s+/.test(lines[i]) ||
+            (lines[i].trim() !== '' && /^\s{2,}/.test(lines[i]))
+          )) {
+            listLines.push(lines[i]);
+            i++;
+          }
+          html += renderListBlock(listLines);
+          continue;
+        }
+
+        // 7. Blank Line
+        if (line.trim() === '') {
+          i++;
+          continue;
+        }
+
+        // 8. Paragraph
+        const paraLines = [];
+        while (
+          i < lines.length &&
+          lines[i].trim() !== '' &&
+          !/^\s*<!--/.test(lines[i]) &&
+          !/^\s*```/.test(lines[i]) &&
+          !/^(#{1,4})\s+/.test(lines[i]) &&
+          !/^\s*([-*+]|\d+\.)\s+/.test(lines[i]) &&
+          !/^\s*>\s?/.test(lines[i]) &&
+          !(lines[i].includes('|') && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(lines[i + 1]))
+        ) {
+          paraLines.push(lines[i]);
+          i++;
+        }
+        if (paraLines.length > 0) {
+          html += `<p>${paraLines.map(parseInlineMarkdown).join('<br/>')}</p>`;
+        }
+      }
+
+      return html;
+    }
+
+    function renderListBlock(lines) {
+      const isOrdered = /^\s*\d+\.\s+/.test(lines[0]);
+      const tag = isOrdered ? 'ol' : 'ul';
+      let out = `<${tag}>`;
+      let i = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+        const m = line.match(/^(\s*)([-*+]|\d+\.)\s+(.*)$/);
+        if (!m) {
+          i++;
+          continue;
+        }
+        const baseIndent = m[1].length;
+        let itemHtml = parseInlineMarkdown(m[3]);
+        const subLines = [];
+        i++;
+
+        while (i < lines.length) {
+          const nextLine = lines[i];
+          const nextMatch = nextLine.match(/^(\s*)([-*+]|\d+\.)\s+(.*)$/);
+          if (nextMatch) {
+            if (nextMatch[1].length > baseIndent) {
+              subLines.push(nextLine);
+              i++;
+            } else {
+              break;
+            }
+          } else if (nextLine.trim() !== '') {
+            itemHtml += ' ' + parseInlineMarkdown(nextLine.trim());
+            i++;
+          } else {
+            i++;
+          }
+        }
+
+        if (subLines.length > 0) {
+          itemHtml += renderListBlock(subLines);
+        }
+        out += `<li>${itemHtml}</li>`;
+      }
+
+      out += `</${tag}>`;
+      return out;
+    }
+
+    /******************************************************************
+     * Document Viewing & Relative Link Resolution
+     ******************************************************************/
+    function resolveRelativePath(fromFilePath, href) {
+      const cleanHref = href.split('#')[0].replace(/\\/g, '/').trim();
+      if (!cleanHref) return null;
+
+      // 1. Direct match from root
+      if (state.fileMap.has(cleanHref)) return cleanHref;
+
+      // 2. Relative to current file's directory
+      const fromDir = fromFilePath && fromFilePath.includes('/')
+        ? fromFilePath.slice(0, fromFilePath.lastIndexOf('/'))
+        : '';
+      const combined = fromDir ? `${fromDir}/${cleanHref}` : cleanHref;
+      const parts = [];
+      for (const seg of combined.split('/')) {
+        if (seg === '.' || seg === '') continue;
+        if (seg === '..') parts.pop();
+        else parts.push(seg);
+      }
+      const normalized = parts.join('/');
+      if (state.fileMap.has(normalized)) return normalized;
+
+      // 3. Fallback: match by filename anywhere in loaded directory
+      const targetName = cleanHref.split('/').pop().toLowerCase();
+      const found = state.files.find(f => f.name.toLowerCase() === targetName);
+      return found ? found.path : null;
+    }
+
+    function openFile(path, anchorId = null) {
+      const file = state.fileMap.get(path);
+      if (!file) {
+        showToast(`⚠️ 找不到檔案：${path}`);
+        return;
+      }
+
+      state.currentPath = path;
+      renderSidebar();
+      renderBreadcrumbs(file);
+
+      const contentInner = document.getElementById('contentInner');
+      if (file.ext === 'yaml' || file.ext === 'yml') {
+        const encoded = encodeURIComponent(file.content);
+        contentInner.innerHTML = `
+          <article class="markdown-body">
+            <h1>⚙️ ${escapeHtml(file.name)}</h1>
+            <div class="code-block-wrapper">
+              <div class="code-block-header">
+                <span>YAML (${escapeHtml(file.path)})</span>
+                <button class="copy-code-btn" data-code="${encoded}">📋 複製 YAML</button>
+              </div>
+              <pre><code>${highlightCode(file.content, 'yaml')}</code></pre>
+            </div>
+            ${renderPrevNextFooter(path)}
+          </article>
+        `;
+      } else {
+        contentInner.innerHTML = `
+          <article class="markdown-body">
+            ${renderMarkdown(file.content, file.headings)}
+            ${renderPrevNextFooter(path)}
+          </article>
+        `;
+      }
+
+      bindArticleInteractions(file);
+      renderRightTOC(file);
+
+      const scrollBox = document.getElementById('contentScroll');
+      if (anchorId) {
+        const targetEl = document.getElementById(anchorId);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          scrollBox.scrollTop = 0;
+        }
+      } else {
+        scrollBox.scrollTop = 0;
+      }
+    }
+
+    function renderPrevNextFooter(currentPath) {
+      const visible = getVisibleFiles();
+      const idx = visible.findIndex(f => f.path === currentPath);
+      if (idx === -1) return '';
+
+      const prev = idx > 0 ? visible[idx - 1] : null;
+      const next = idx < visible.length - 1 ? visible[idx + 1] : null;
+
+      return `
+        <div class="doc-nav-footer">
+          ${prev ? `
+            <div class="doc-nav-card" data-nav-path="${escapeHtml(prev.path)}">
+              <div class="doc-nav-label">← 上一篇 (${escapeHtml(prev.folder || 'root')})</div>
+              <div class="doc-nav-title">${escapeHtml(prev.title)}</div>
+            </div>
+          ` : '<div></div>'}
+          ${next ? `
+            <div class="doc-nav-card" style="text-align:right;" data-nav-path="${escapeHtml(next.path)}">
+              <div class="doc-nav-label">下一篇 (${escapeHtml(next.folder || 'root')}) →</div>
+              <div class="doc-nav-title">${escapeHtml(next.title)}</div>
+            </div>
+          ` : '<div></div>'}
+        </div>
+      `;
+    }
+
+    function bindArticleInteractions(file) {
+      const contentInner = document.getElementById('contentInner');
+
+      // Copy code buttons
+      contentInner.querySelectorAll('.copy-code-btn[data-code]').forEach(btn => {
+        btn.onclick = () => {
+          const raw = decodeURIComponent(btn.getAttribute('data-code') || '');
+          navigator.clipboard.writeText(raw);
+          const orig = btn.textContent;
+          btn.textContent = '✅ 已複製';
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        };
+      });
+
+      // Toggle Mermaid diagram / raw source
+      contentInner.querySelectorAll('.mermaid-wrapper').forEach(wrapper => {
+        const toggleBtn = wrapper.querySelector('.toggle-mermaid-btn');
+        const diagEl = wrapper.querySelector('.mermaid-diagram');
+        const srcEl = wrapper.querySelector('.mermaid-source');
+        if (toggleBtn && diagEl && srcEl) {
+          toggleBtn.onclick = () => {
+            const showingSource = srcEl.style.display !== 'none';
+            srcEl.style.display = showingSource ? 'none' : 'block';
+            diagEl.style.display = showingSource ? 'flex' : 'none';
+            toggleBtn.textContent = showingSource ? '🔀 檢視原始碼' : '📊 檢視圖表';
+          };
+        }
+      });
+
+      renderMermaidDiagrams();
+
+      // Intercept Markdown internal & relative links
+      contentInner.querySelectorAll('a[data-md-link]').forEach(a => {
+        a.onclick = (e) => {
+          const href = a.getAttribute('data-md-link') || '';
+          if (/^https?:\/\//i.test(href) || /^file:\/\//i.test(href)) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            return;
+          }
+          e.preventDefault();
+          if (href.startsWith('#')) {
+            const id = href.slice(1);
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+            return;
+          }
+          const [pathPart, hashPart] = href.split('#');
+          const resolved = resolveRelativePath(file.path, pathPart);
+          if (resolved) {
+            openFile(resolved, hashPart || null);
+          } else {
+            showToast(`⚠️ 找不到連結目標：${href}`);
+          }
+        };
+      });
+
+      // Heading anchor links
+      contentInner.querySelectorAll('a[data-anchor]').forEach(a => {
+        a.onclick = (e) => {
+          e.preventDefault();
+          const id = a.getAttribute('data-anchor');
+          const el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        };
+      });
+
+      // Prev / Next cards
+      contentInner.querySelectorAll('[data-nav-path]').forEach(card => {
+        card.onclick = () => openFile(card.getAttribute('data-nav-path'));
+      });
+
+      // Resolve local SVG / PNG / JPG images & bind zoom lightbox
+      contentInner.querySelectorAll('img[data-md-img]').forEach(img => {
+        const rawSrc = img.getAttribute('data-md-img') || '';
+        const resolvedUrl = resolveAssetUrl(file.path, rawSrc);
+        if (resolvedUrl) {
+          img.src = resolvedUrl;
+          img.onclick = () => openImageLightbox(resolvedUrl, img.alt);
+        }
+      });
+    }
+
+    function resolveAssetUrl(fromFilePath, rawSrc) {
+      const cleanSrc = rawSrc.split('#')[0].split('?')[0].replace(/\\/g, '/').trim();
+      if (!cleanSrc) return '';
+      if (/^(https?:|data:|blob:|file:)/i.test(cleanSrc)) return cleanSrc;
+
+      // 1. Direct match from loaded root
+      if (state.assetMap.has(cleanSrc)) return state.assetMap.get(cleanSrc);
+
+      // 2. Relative to current markdown file's folder
+      const fromDir = fromFilePath && fromFilePath.includes('/')
+        ? fromFilePath.slice(0, fromFilePath.lastIndexOf('/'))
+        : '';
+      const combined = fromDir ? `${fromDir}/${cleanSrc}` : cleanSrc;
+      const parts = [];
+      for (const seg of combined.split('/')) {
+        if (seg === '.' || seg === '') continue;
+        if (seg === '..') parts.pop();
+        else parts.push(seg);
+      }
+      const normalized = parts.join('/');
+      if (state.assetMap.has(normalized)) return state.assetMap.get(normalized);
+
+      // 3. If user selected .agentic directly while doc wrote .agentic/assets/...
+      const strippedAgentic = cleanSrc.replace(/^\.?\/?\.agentic\//, '');
+      if (state.assetMap.has(strippedAgentic)) return state.assetMap.get(strippedAgentic);
+
+      // 4. Match by filename anywhere in loaded assets
+      const targetName = cleanSrc.split('/').pop().toLowerCase();
+      for (const [assetPath, url] of state.assetMap.entries()) {
+        if (assetPath.split('/').pop().toLowerCase() === targetName) return url;
+      }
+
+      // 5. Fallback relative to index.html location (.agentic/index.html -> assets/...)
+      return strippedAgentic;
+    }
+
+    function openImageLightbox(url, altText) {
+      const box = document.getElementById('imgLightbox');
+      const target = document.getElementById('imgLightboxTarget');
+      target.src = url;
+      target.alt = altText || '';
+      box.classList.add('open');
+    }
+
+    function closeImageLightbox() {
+      document.getElementById('imgLightbox').classList.remove('open');
+    }
+
+    function renderBreadcrumbs(file) {
+      const bar = document.getElementById('breadcrumbPath');
+      if (!file) {
+        bar.innerHTML = `<span class="breadcrumb-seg" id="bcRoot">🏠 ${escapeHtml(state.rootName)}</span> <span>/</span> <span class="breadcrumb-current">🗂️ 自動索引總覽</span>`;
+        document.getElementById('bcRoot').onclick = () => renderIndexDashboard();
+        return;
+      }
+
+      const parts = file.path.split('/');
+      let html = `<span class="breadcrumb-seg" id="bcRoot">🏠 ${escapeHtml(state.rootName)}</span>`;
+      for (let i = 0; i < parts.length; i++) {
+        const isLast = i === parts.length - 1;
+        html += ` <span>/</span> `;
+        if (isLast) {
+          html += `<span class="breadcrumb-current">${escapeHtml(parts[i])}</span>`;
+        } else {
+          const folderFilter = parts.slice(0, i + 1).join('/');
+          html += `<span class="breadcrumb-seg" data-folder="${escapeHtml(folderFilter)}">${escapeHtml(parts[i])}</span>`;
+        }
+      }
+      bar.innerHTML = html;
+      document.getElementById('bcRoot').onclick = () => renderIndexDashboard();
+      bar.querySelectorAll('[data-folder]').forEach(el => {
+        el.onclick = () => {
+          renderIndexDashboard(el.getAttribute('data-folder'));
+        };
+      });
+    }
+
+    function renderRightTOC(file) {
+      const tocList = document.getElementById('tocList');
+      const badge = document.getElementById('tocCountBadge');
+
+      if (!file || !file.headings || file.headings.length === 0) {
+        badge.textContent = '0';
+        tocList.innerHTML = `<div style="padding: 12px; font-size: 12px; color: var(--text-muted);">此頁面無章節標題</div>`;
+        return;
+      }
+
+      badge.textContent = String(file.headings.length);
+      tocList.innerHTML = '';
+
+      for (const h of file.headings) {
+        const item = document.createElement('div');
+        item.className = `toc-item toc-level-${h.level}`;
+        item.dataset.targetId = h.id;
+        item.textContent = h.text;
+        item.onclick = () => {
+          const target = document.getElementById(h.id);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        tocList.appendChild(item);
+      }
+    }
+
+    /******************************************************************
+     * Index Overview Dashboard & Markdown Index Generator
+     ******************************************************************/
+    function generateMarkdownIndexText(includeH2 = true) {
+      const mdFiles = state.files.filter(f => f.ext === 'md' || f.ext === 'markdown');
+      const groups = new Map();
+
+      for (const f of mdFiles) {
+        const key = f.folder || '(Root 根目錄)';
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(f);
+      }
+
+      const lines = [
+        `# ${state.rootName} 自動產生文件索引總覽`,
+        ``,
+        `> 產生時間：${new Date().toLocaleString('zh-TW')}｜共 ${mdFiles.length} 篇 Markdown 文件`,
+        ``
+      ];
+
+      for (const [folder, list] of groups.entries()) {
+        lines.push(`## 📂 ${folder} (${list.length})`);
+        for (const f of list) {
+          lines.push(`- **[${f.title}](${f.path})** (\`${f.name}\`)`);
+          if (includeH2) {
+            const h2s = f.headings.filter(h => h.level === 2);
+            if (h2s.length > 0) {
+              lines.push(`  - 章節：${h2s.map(h => `${h.text}`).join(' · ')}`);
+            }
+          }
+        }
+        lines.push('');
+      }
+
+      return lines.join('\n');
+    }
+
+    function renderIndexDashboard(filterFolder = null) {
+      if (state.files.length === 0) return;
+
+      state.currentPath = '__INDEX__';
+      renderSidebar();
+      renderBreadcrumbs(null);
+      renderRightTOC(null);
+
+      const visibleFiles = getVisibleFiles().filter(f => !filterFolder || f.folder === filterFolder || f.folder.startsWith(filterFolder + '/'));
+      const mdFiles = visibleFiles.filter(f => f.ext === 'md' || f.ext === 'markdown');
+      const totalHeadings = mdFiles.reduce((acc, f) => acc + f.headings.length, 0);
+
+      // Group files by directory
+      const folderGroups = new Map();
+      for (const f of visibleFiles) {
+        const folderKey = f.folder || '(Root 根目錄)';
+        if (!folderGroups.has(folderKey)) folderGroups.set(folderKey, []);
+        folderGroups.get(folderKey).push(f);
+      }
+
+      const contentInner = document.getElementById('contentInner');
+      let groupsHtml = '';
+
+      for (const [folderName, list] of folderGroups.entries()) {
+        let itemsHtml = '';
+        for (const f of list) {
+          const h2h3 = f.headings.filter(h => h.level >= 2 && h.level <= 3);
+          const chipsHtml = h2h3.map(h =>
+            `<span class="heading-chip" data-file="${escapeHtml(f.path)}" data-anchor="${escapeHtml(h.id)}">${h.level === 3 ? '◦ ' : ''}${escapeHtml(h.text)}</span>`
+          ).join('');
+
+          itemsHtml += `
+            <div class="index-file-item">
+              <div class="index-file-top" data-open-file="${escapeHtml(f.path)}">
+                <span class="index-file-name">${f.ext === 'yaml' ? '⚙️' : '📄'} ${escapeHtml(f.title)}</span>
+                <span class="index-file-path">${escapeHtml(f.path)}</span>
+              </div>
+              ${chipsHtml ? `<div class="index-File-chips">${chipsHtml}</div>` : ''}
+            </div>
+          `;
+        }
+
+        groupsHtml += `
+          <div class="index-folder-card">
+            <div class="index-folder-header">
+              <span>📂 ${escapeHtml(folderName)}</span>
+              <span class="tree-count">${list.length} 個檔案</span>
+            </div>
+            <div class="index-file-list">${itemsHtml}</div>
+          </div>
+        `;
+      }
+
+      contentInner.innerHTML = `
+        <div class="index-dashboard">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+            <div>
+              <h1 style="font-size:24px; font-weight:800; margin-bottom:4px;">
+                🗂️ ${escapeHtml(state.rootName)} 目錄與章節自動索引
+                ${filterFolder ? `<span style="font-size:15px; color:var(--accent);">(${escapeHtml(filterFolder)})</span>` : ''}
+              </h1>
+              <p style="font-size:13.5px; color:var(--text-secondary);">
+                自動掃描所有子資料夾內的 Markdown 文件與 H1~H4 標題結構，點擊任一標題標籤可直接跳轉至該段落。
+              </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${filterFolder ? `<button class="btn" id="clearFolderFilterBtn">顯示全部目錄</button>` : ''}
+              <button class="btn" id="copyMdIndexBtn">📋 複製 Markdown 索引</button>
+              <button class="btn btn-primary" id="downloadMdIndexBtn">💾 匯出 00-auto-index.md</button>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-value">${folderGroups.size}</div>
+              <div class="stat-label">子目錄數量 (Folders)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">${mdFiles.length}</div>
+              <div class="stat-label">Markdown 文件數</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">${totalHeadings}</div>
+              <div class="stat-label">索引標題數 (H1~H4)</div>
+            </div>
+          </div>
+
+          ${groupsHtml}
+        </div>
+      `;
+
+      // Bind events inside dashboard
+      contentInner.querySelectorAll('[data-open-file]').forEach(el => {
+        el.onclick = () => openFile(el.getAttribute('data-open-file'));
+      });
+      contentInner.querySelectorAll('[data-anchor]').forEach(chip => {
+        chip.onclick = (e) => {
+          e.stopPropagation();
+          openFile(chip.getAttribute('data-file'), chip.getAttribute('data-anchor'));
+        };
+      });
+
+      const clearBtn = document.getElementById('clearFolderFilterBtn');
+      if (clearBtn) clearBtn.onclick = () => renderIndexDashboard(null);
+
+      document.getElementById('copyMdIndexBtn').onclick = () => {
+        const mdText = generateMarkdownIndexText(true);
+        navigator.clipboard.writeText(mdText);
+        showToast('✅ 已將全目錄 Markdown 索引複製到剪貼簿！');
+      };
+
+      document.getElementById('downloadMdIndexBtn').onclick = async () => {
+        const mdText = generateMarkdownIndexText(true);
+        const blob = new Blob([mdText], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '00-auto-index.md';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('💾 已匯出 00-auto-index.md');
+      };
+
+      document.getElementById('contentScroll').scrollTop = 0;
+    }
+
+    /******************************************************************
+     * Instant Full-Text & Heading Search (Ctrl + K)
+     ******************************************************************/
+    function openSearchModal() {
+      const backdrop = document.getElementById('searchModalBackdrop');
+      const input = document.getElementById('globalSearchInput');
+      backdrop.classList.add('open');
+      input.focus();
+      input.select();
+      runGlobalSearch(input.value);
+    }
+
+    function closeSearchModal() {
+      document.getElementById('searchModalBackdrop').classList.remove('open');
+    }
+
+    function highlightQuerySnippet(text, query) {
+      const escaped = escapeHtml(text);
+      if (!query) return escaped;
+      const safeQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return escaped.replace(new RegExp(`(${safeQ})`, 'gi'), '<mark>$1</mark>');
+    }
+
+    function runGlobalSearch(rawQuery) {
+      const resultsBox = document.getElementById('globalSearchResults');
+      const q = rawQuery.trim().toLowerCase();
+      const visibleFiles = getVisibleFiles();
+
+      if (visibleFiles.length === 0) {
+        resultsBox.innerHTML = `<div style="padding:20px; text-align:center; color:var(--text-muted);">請先載入文件資料夾</div>`;
+        return;
+      }
+
+      const results = [];
+
+      for (const file of visibleFiles) {
+        if (!q) {
+          results.push({
+            path: file.path,
+            anchor: null,
+            title: file.title,
+            badge: file.folder || 'root',
+            snippet: file.headings.slice(0, 4).map(h => h.text).join(' · ') || file.name,
+            score: 1
+          });
+          continue;
+        }
+
+        // 1. Check file title / path match
+        if (file.title.toLowerCase().includes(q) || file.path.toLowerCase().includes(q)) {
+          results.push({
+            path: file.path,
+            anchor: null,
+            title: file.title,
+            badge: file.path,
+            snippet: `檔案標題或路徑符合：${file.path}`,
+            score: 100
+          });
+        }
+
+        // 2. Check H1~H4 headings match
+        for (const h of file.headings) {
+          if (h.text.toLowerCase().includes(q)) {
+            results.push({
+              path: file.path,
+              anchor: h.id,
+              title: `${file.title} › ${h.text}`,
+              badge: `${file.path}#L${h.line}`,
+              snippet: `標題 (H${h.level}): ${h.text}`,
+              score: 80
+            });
+          }
+        }
+
+        // 3. Check full-text lines match
+        const lines = file.content.split(/\r?\n/);
+        let currentSectionId = null;
+        let currentSectionTitle = '';
+        let fileLineMatches = 0;
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const hFound = file.headings.find(h => h.line === i + 1);
+          if (hFound) {
+            currentSectionId = hFound.id;
+            currentSectionTitle = hFound.text;
+          }
+
+          if (line.toLowerCase().includes(q)) {
+            if (hFound) continue;
+            fileLineMatches++;
+            if (fileLineMatches <= 3) {
+              results.push({
+                path: file.path,
+                anchor: currentSectionId,
+                title: currentSectionTitle ? `${file.title} › ${currentSectionTitle}` : file.title,
+                badge: `${file.path}:${i + 1}`,
+                snippet: line.trim().slice(0, 140),
+                score: 50
+              });
+            }
+          }
+        }
+      }
+
+      results.sort((a, b) => b.score - a.score);
+      state.lastSearchResults = results.slice(0, 50);
+      state.searchSelectedIndex = 0;
+
+      if (state.lastSearchResults.length === 0) {
+        resultsBox.innerHTML = `<div style="padding:24px; text-align:center; color:var(--text-muted);">找不到包含「${escapeHtml(rawQuery)}」的檔案或內文</div>`;
+        return;
+      }
+
+      resultsBox.innerHTML = state.lastSearchResults.map((item, idx) => `
+        <div class="search-result-item ${idx === 0 ? 'selected' : ''}" data-result-idx="${idx}">
+          <div class="search-result-title">
+            <span>${highlightQuerySnippet(item.title, rawQuery.trim())}</span>
+            <span class="search-result-path">${escapeHtml(item.badge)}</span>
+          </div>
+          <div class="search-result-snippet">${highlightQuerySnippet(item.snippet, rawQuery.trim())}</div>
+        </div>
+      `).join('');
+
+      resultsBox.querySelectorAll('.search-result-item').forEach(el => {
+        el.onclick = () => {
+          const item = state.lastSearchResults[Number(el.getAttribute('data-result-idx'))];
+          if (item) {
+            closeSearchModal();
+            openFile(item.path, item.anchor);
+          }
+        };
+      });
+    }
+
+    /******************************************************************
+     * Drag & Drop Folder Support
+     ******************************************************************/
+    async function handleDataTransferItems(items) {
+      const rawEntries = [];
+      const rawAssets = [];
+      let rootFolderName = 'Files';
+
+      async function traverseWebkitEntry(entry, prefix) {
+        if (!entry) return;
+        if (entry.isFile) {
+          const name = entry.name;
+          const relPath = prefix ? `${prefix}/${name}` : name;
+          if (isImageAsset(name)) {
+            const file = await new Promise((res, rej) => entry.file(res, rej));
+            const url = await createAssetBlobUrl(file, name);
+            rawAssets.push({ path: relPath, url });
+            return;
+          }
+          if (!shouldIncludeFile(name)) return;
+          const ext = name.split('.').pop().toLowerCase();
+          const file = await new Promise((res, rej) => entry.file(res, rej));
+          const content = await file.text();
+          rawEntries.push({ path: relPath, name, ext, content, size: file.size });
+        } else if (entry.isDirectory) {
+          if (shouldIgnoreDir(entry.name)) return;
+          const reader = entry.createReader();
+          const subEntries = [];
+          while (true) {
+            const batch = await new Promise((res, rej) => reader.readEntries(res, rej));
+            if (!batch || batch.length === 0) break;
+            subEntries.push(...batch);
+          }
+          const nextPrefix = prefix ? `${prefix}/${entry.name}` : entry.name;
+          for (const sub of subEntries) {
+            await traverseWebkitEntry(sub, nextPrefix);
+          }
+        }
+      }
+
+      const topEntries = [];
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        if (item.webkitGetAsEntry) {
+          const entry = item.webkitGetAsEntry();
+          if (entry) topEntries.push(entry);
+        }
+      }
+
+      if (topEntries.length === 1 && topEntries[0].isDirectory) {
+        rootFolderName = topEntries[0].name;
+        const reader = topEntries[0].createReader();
+        const subEntries = [];
+        while (true) {
+          const batch = await new Promise((res, rej) => reader.readEntries(res, rej));
+          if (!batch || batch.length === 0) break;
+          subEntries.push(...batch);
+        }
+        for (const sub of subEntries) {
+          await traverseWebkitEntry(sub, '');
+        }
+      } else {
+        for (const entry of topEntries) {
+          await traverseWebkitEntry(entry, '');
+        }
+      }
+
+      if (rawEntries.length > 0) {
+        state.rootName = rootFolderName;
+        processLoadedEntries(rawEntries, rawAssets);
+        showToast(`✅ 已載入「${state.rootName}」，共 ${state.files.length} 份文件${rawAssets.length ? ` · ${rawAssets.length} 張圖檔` : ''}`);
+      }
+    }
+
+    /******************************************************************
+     * Toast & UI Event Listeners
+     ******************************************************************/
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // Bind Topbar & Welcome Buttons
+    document.getElementById('pickDirBtn').onclick = pickDirectoryNative;
+    document.getElementById('welcomePickDirBtn').onclick = pickDirectoryNative;
+    document.getElementById('welcomeFallbackBtn').onclick = () => document.getElementById('fallbackDirInput').click();
+    document.getElementById('fallbackDirInput').onchange = (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        handleFallbackFiles(e.target.files);
+      }
+    };
+
+    document.getElementById('rescanBtn').onclick = async () => {
+      if (state.dirHandle) {
+        await scanFromDirectoryHandle(state.dirHandle);
+      }
+    };
+
+    document.getElementById('indexDashboardBtn').onclick = () => renderIndexDashboard();
+    document.getElementById('brandHomeBtn').onclick = () => renderIndexDashboard();
+
+    // Left / Right Sidebar Toggles
+    document.getElementById('toggleLeftSidebarBtn').onclick = () => {
+      document.getElementById('sidebarLeft').classList.toggle('collapsed');
+    };
+    document.getElementById('toggleRightSidebarBtn').onclick = () => {
+      document.getElementById('sidebarRight').classList.toggle('collapsed');
+    };
+
+    // Sidebar Tabs
+    document.getElementById('tabTreeBtn').onclick = () => {
+      state.sidebarTab = 'tree';
+      document.getElementById('tabTreeBtn').classList.add('active');
+      document.getElementById('tabHeadingsBtn').classList.remove('active');
+      renderSidebar();
+    };
+    document.getElementById('tabHeadingsBtn').onclick = () => {
+      state.sidebarTab = 'headings';
+      document.getElementById('tabHeadingsBtn').classList.add('active');
+      document.getElementById('tabTreeBtn').classList.remove('active');
+      renderSidebar();
+    };
+
+    // Sidebar Filter & Expand/Collapse All
+    document.getElementById('sidebarFilterInput').oninput = (e) => {
+      state.sidebarFilter = e.target.value;
+      renderSidebar();
+    };
+
+    document.getElementById('expandCollapseAllBtn').onclick = () => {
+      state.allFoldersCollapsed = !state.allFoldersCollapsed;
+      state.collapsedFolders.clear();
+      if (state.allFoldersCollapsed) {
+        for (const f of state.files) {
+          if (f.folder) {
+            const parts = f.folder.split('/');
+            let cur = '';
+            for (const p of parts) {
+              cur = cur ? `${cur}/${p}` : p;
+              state.collapsedFolders.add(cur);
+            }
+          }
+        }
+      }
+      renderSidebar();
+    };
+
+    // YAML Checkbox
+    document.getElementById('includeYamlToggle').onchange = (e) => {
+      state.includeYaml = e.target.checked;
+      renderSidebar();
+      if (state.currentPath === '__INDEX__') renderIndexDashboard();
+    };
+
+    // Font Size & Theme Toggle
+    document.getElementById('fontSizeBtn').onclick = () => {
+      state.fontSizeIndex = (state.fontSizeIndex + 1) % FONT_SIZES.length;
+      document.documentElement.style.setProperty('--content-font-size', FONT_SIZES[state.fontSizeIndex]);
+      showToast(`字體大小：${FONT_SIZES[state.fontSizeIndex]}`);
+    };
+
+    let mermaidRenderCounter = 0;
+    async function renderMermaidDiagrams() {
+      const blocks = document.querySelectorAll('.mermaid-diagram[data-mermaid-src]');
+      if (!blocks.length) return;
+
+      if (!window.mermaid) {
+        // Offline fallback: show formatted Mermaid code cleanly
+        blocks.forEach(diagEl => {
+          const wrapper = diagEl.closest('.mermaid-wrapper');
+          const srcEl = wrapper && wrapper.querySelector('.mermaid-source');
+          const toggleBtn = wrapper && wrapper.querySelector('.toggle-mermaid-btn');
+          diagEl.style.display = 'none';
+          if (srcEl) srcEl.style.display = 'block';
+          if (toggleBtn) toggleBtn.style.display = 'none';
+        });
+        return;
+      }
+
+      const isLight = document.documentElement.classList.contains('light');
+      window.mermaid.initialize({
+        startOnLoad: false,
+        theme: isLight ? 'default' : 'dark',
+        securityLevel: 'loose'
+      });
+
+      for (const diagEl of blocks) {
+        const raw = decodeURIComponent(diagEl.getAttribute('data-mermaid-src') || '');
+        try {
+          mermaidRenderCounter++;
+          const { svg } = await window.mermaid.render(`acps-mermaid-${mermaidRenderCounter}`, raw);
+          diagEl.innerHTML = svg;
+        } catch (err) {
+          const wrapper = diagEl.closest('.mermaid-wrapper');
+          const srcEl = wrapper && wrapper.querySelector('.mermaid-source');
+          diagEl.style.display = 'none';
+          if (srcEl) srcEl.style.display = 'block';
+        }
+      }
+    }
+
+    document.getElementById('themeToggleBtn').onclick = () => {
+      const html = document.documentElement;
+      const isLight = html.classList.toggle('light');
+      document.getElementById('themeToggleBtn').textContent = isLight ? '☀️' : '🌙';
+      renderMermaidDiagrams();
+    };
+
+    // Scroll Progress & TOC Active Spy
+    document.getElementById('contentScroll').addEventListener('scroll', (e) => {
+      const el = e.target;
+      const maxScroll = el.scrollHeight - el.clientHeight;
+      const pct = maxScroll > 0 ? (el.scrollTop / maxScroll) * 100 : 0;
+      document.getElementById('readingProgress').style.width = `${pct}%`;
+
+      // Scroll-spy for TOC
+      const headings = document.querySelectorAll('.markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4');
+      let currentId = null;
+      for (const h of headings) {
+        const rect = h.getBoundingClientRect();
+        if (rect.top <= 130) {
+          currentId = h.id;
+        } else {
+          break;
+        }
+      }
+      if (currentId) {
+        document.querySelectorAll('.toc-item').forEach(item => {
+          item.classList.toggle('active', item.dataset.targetId === currentId);
+        });
+      }
+    });
+
+    document.getElementById('imgLightbox').onclick = closeImageLightbox;
+
+    // Global Search Modal Events
+    document.getElementById('openSearchBtn').onclick = openSearchModal;
+    document.getElementById('closeSearchModalBtn').onclick = closeSearchModal;
+    document.getElementById('searchModalBackdrop').onclick = (e) => {
+      if (e.target.id === 'searchModalBackdrop') closeSearchModal();
+    };
+
+    document.getElementById('globalSearchInput').oninput = (e) => {
+      runGlobalSearch(e.target.value);
+    };
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearchModal();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+        e.preventDefault();
+        document.getElementById('sidebarLeft').classList.toggle('collapsed');
+      } else if (e.key === 'Escape') {
+        closeSearchModal();
+        closeImageLightbox();
+      } else if (document.getElementById('searchModalBackdrop').classList.contains('open')) {
+        const items = document.querySelectorAll('.search-result-item');
+        if (items.length === 0) return;
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          state.searchSelectedIndex = (state.searchSelectedIndex + 1) % items.length;
+          items.forEach((it, idx) => it.classList.toggle('selected', idx === state.searchSelectedIndex));
+          items[state.searchSelectedIndex].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          state.searchSelectedIndex = (state.searchSelectedIndex - 1 + items.length) % items.length;
+          items.forEach((it, idx) => it.classList.toggle('selected', idx === state.searchSelectedIndex));
+          items[state.searchSelectedIndex].scrollIntoView({ block: 'nearest' });
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const item = state.lastSearchResults[state.searchSelectedIndex];
+          if (item) {
+            closeSearchModal();
+            openFile(item.path, item.anchor);
+          }
+        }
+      }
+    });
+
+    // Drag & Drop Events
+    window.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      const wb = document.getElementById('welcomeBox');
+      if (wb) wb.classList.add('dragover');
+    });
+    window.addEventListener('dragleave', () => {
+      const wb = document.getElementById('welcomeBox');
+      if (wb) wb.classList.remove('dragover');
+    });
+    window.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      const wb = document.getElementById('welcomeBox');
+      if (wb) wb.classList.remove('dragover');
+      if (e.dataTransfer && e.dataTransfer.items) {
+        await handleDataTransferItems(e.dataTransfer.items);
+      }
+    });
+
+    // Check if there is a saved directory handle from previous session
+    (async function initSavedHandleCheck() {
+      const savedHandle = await getSavedDirHandle();
+      if (savedHandle) {
+        const restoreBtn = document.getElementById('restoreLastDirBtn');
+        restoreBtn.style.display = 'inline-flex';
+        restoreBtn.textContent = `⚡ 重新載入上次資料夾 (${savedHandle.name})`;
+        restoreBtn.onclick = async () => {
+          const perm = await savedHandle.requestPermission({ mode: 'read' });
+          if (perm === 'granted') {
+            state.dirHandle = savedHandle;
+            state.rootName = savedHandle.name;
+            await scanFromDirectoryHandle(savedHandle);
+          }
+        };
+      }
+    })();
+  </script>
+</body>
+</html>

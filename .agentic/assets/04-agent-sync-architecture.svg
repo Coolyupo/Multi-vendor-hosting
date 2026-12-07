@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 350" width="1160" height="350">
+  <defs>
+    <marker id="syBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="syPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="1156" height="346" rx="16" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+
+  <text x="32" y="38" fill="#f8fafc" font-family="-apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif" font-size="18" font-weight="700">跨廠牌 Agent 規則與 Skill 同步架構（agent-sync.js）</text>
+  <text x="32" y="60" fill="#94a3b8" font-family="-apple-system, 'Segoe UI', 'Noto Sans TC', sans-serif" font-size="12.5">單一規範來源集中於 .agentic/，一鍵切換根目錄專屬設定並同步掛載各廠牌 acps-session Skill（支援 --save 雙向回寫）</text>
+
+  <!-- Central Source Box -->
+  <rect x="36" y="88" width="330" height="232" rx="12" fill="rgba(56,189,248,0.07)" stroke="#0284c7" stroke-width="2"/>
+  <text x="201" y="114" text-anchor="middle" fill="#38bdf8" font-family="'JetBrains Mono', Consolas, monospace" font-size="13.5" font-weight="700">.agentic/ 單一事實來源</text>
+
+  <rect x="56" y="130" width="290" height="82" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="201" y="154" text-anchor="middle" fill="#f1f5f9" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">.agentic/config/*</text>
+  <text x="201" y="175" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">claude | antigravity | codex</text>
+  <text x="201" y="193" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">grok | kiro | generic</text>
+
+  <rect x="56" y="226" width="290" height="76" rx="8" fill="#1e293b" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="201" y="250" text-anchor="middle" fill="#f1f5f9" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">.agentic/skills/acps-session/</text>
+  <text x="201" y="272" text-anchor="middle" fill="#d8b4fe" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">SKILL.md</text>
+  <text x="201" y="290" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="10.5">跨廠牌通用開工與雙軌作業程序</text>
+
+  <!-- Middle CLI Hub -->
+  <rect x="424" y="144" width="212" height="120" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="530" y="172" text-anchor="middle" fill="#fbbf24" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700">agent-sync.js</text>
+  <text x="530" y="196" text-anchor="middle" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">--agent &lt;name&gt;</text>
+  <text x="530" y="216" text-anchor="middle" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">--skills (全廠牌掛載)</text>
+  <text x="530" y="236" text-anchor="middle" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">--save / --clean</text>
+
+  <line x1="346" y1="171" x2="420" y2="185" stroke="#38bdf8" stroke-width="2" marker-end="url(#syBlue)"/>
+  <line x1="346" y1="264" x2="420" y2="225" stroke="#c084fc" stroke-width="2" marker-end="url(#syPurple)"/>
+
+  <!-- Right Targets: Config Mounts -->
+  <rect x="696" y="84" width="428" height="122" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="714" y="108" fill="#7dd3fc" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="12.5" font-weight="700">工作區規則檔掛載（自動清除衝突根目錄舊檔）</text>
+  <text x="714" y="131" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">• claude      &#8594; /CLAUDE.md</text>
+  <text x="714" y="150" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">• antigravity &#8594; /.agents/AGENTS.md</text>
+  <text x="714" y="169" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">• codex       &#8594; /AGENTS.md     • kiro &#8594; /KIRO.md</text>
+  <text x="714" y="188" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">• grok        &#8594; /GROK.md + /.grok/rules/GROK.md</text>
+
+  <!-- Right Targets: Skill Mounts -->
+  <rect x="696" y="220" width="428" height="104" rx="10" fill="#1e293b" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="714" y="244" fill="#d8b4fe" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="12.5" font-weight="700">各廠牌 Skill 探索目錄同步（互不衝突可同時並存）</text>
+  <text x="714" y="267" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">• /.claude/skills/acps-session/SKILL.md  (Claude Code)</text>
+  <text x="714" y="286" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">• /.agents/skills/acps-session/SKILL.md  (Agy &amp; Codex)</text>
+  <text x="714" y="305" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">• /.grok/skills/...  &amp;  /.kiro/skills/... (Grok &amp; Kiro)</text>
+
+  <line x1="636" y1="182" x2="692" y2="152" stroke="#38bdf8" stroke-width="2" marker-end="url(#syBlue)"/>
+  <line x1="636" y1="224" x2="692" y2="265" stroke="#c084fc" stroke-width="2" marker-end="url(#syPurple)"/>
+</svg>

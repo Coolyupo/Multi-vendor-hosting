@@ -1,38 +1,30 @@
 # Claude Code Environment Guidelines (ACPS)
 
-This project adheres to the **Agent-Cooperative Project Specification (ACPS)**. Please follow the instructions below carefully to collaborate with other agents and the user.
+This project follows the **Agent-Cooperative Project Specification (ACPS)** for multi-agent collaboration.
 
-## Build and Test Commands
-- **Lint**: `npm run lint` (or project equivalent)
-- **Test**: `npm test` or `npm run test`
-- **Build**: `npm run build`
-- **Agent Sync**: `npm run agent:sync -- --save` (Run this to save changes you make to CLAUDE.md back to `.agentic/config/claude/CLAUDE.md`)
+## 1. Dual-Track Workflow & Startup Protocol
 
-## Development Flow Requirements
+Read `.agentic/README.md` (and `.agentic/maintenance/README.md` when in Maintenance Track) as well as `.claude/skills/acps-session/SKILL.md` (or `.agentic/skills/acps-session/SKILL.md`) before taking action.
 
-1. **Before Writing Code (Planning)**:
-   - Check `.agentic/phases/` to locate the current active phase.
-   - Create your implementation plan under `.agentic/records/phase-X/01-planning/claude-plan.md` using the provided template.
-   - Do NOT edit project code until the user approves the plan by signing off in `.agentic/records/phase-X/03-approval/sign-off.md`.
+- **Phase Track (`phases/phase-X/`)**: Staged milestone development governed by `phases/phase-X/spec.md` and phase-level `records/phase-X/03-approval/sign-off.md`.
+- **Maintenance Track (`maintenance/`)**: Post-phase ongoing feature/bugfix track (`task-M001`, `task-M002`…). Do not create new numbered Phases or Phase SPECs; store isolated per-task records under `.agentic/records/maintenance/task-MNNN/`.
 
-2. **Parallel Coworking (Interface-First)**:
-   - Always refer to `phases/phase-X/spec.md` for shared API boundaries, types, or schemas.
-   - If other modules are missing, use Mocks as defined in the spec.
-   - Limit file modifications strictly to the files assigned to your task in `phases/phase-X/tasks/`.
+## 2. Mandatory Git Baseline & Pre-Phase Commit Gate
 
-3. **Post-Implementation (Testing & Acceptance)**:
-   - Run tests and record results in `.agentic/records/phase-X/04-testing/report.md`.
-   - Update/Create the walkthrough at `.agentic/records/phase-X/05-acceptance/walkthrough.md`.
+- **Pre-Phase Commit Reminder**: Before beginning any **new Phase** or transitioning from Phase Track to **Maintenance Track**, run `git status` and **remind the user to create a `git commit` first** so there is zero version drift and a clean rollback baseline.
+- **Git Reference**: Use `git rev-parse HEAD`, `git status`, and `git diff` to record starting baselines, preserve unrelated worktree changes, and verify exact modifications for testing and review. Leave `git commit`, `git push`, and destructive git operations to the user unless explicitly requested.
 
-## Code Style and Patterns
-- Follow standard ES6+/TypeScript patterns if applicable.
-- Write modular, readable code. Do not introduce bloated packages.
-- Always preserve existing comments and documentation integrity.
+## 3. Core Lifecycle Gates
 
-## Acceptance
+1. **Planning**: Write a complete implementation plan ending with `<!-- planning complete -->`. In Maintenance Track, initialize the task, plan, and unsigned `sign-off.md` from `.agentic/maintenance/template/`.
+2. **User Approval & Assignment**: **Only the user reviews/approves plans and assigns the implementing Agent.** Wait until both approval and assignment exist before modifying product code (`[x] APPROVED` in `03-approval/sign-off.md`).
+3. **Implementation & Testing**: Modify only approved Target Files (single writer per shared file; use contract-compliant mocks for unfinished dependencies). Run the project's documented lint/typecheck/test commands and write `04-testing/<agent>-report*.md` (note: placeholder root `npm test` does not count as product verification).
+4. **Independent Code Review**: Submit `02-peer-review/review-request*.md` (`<!-- review complete -->`). **Another Agent who did not implement the task** performs code review against the approved plan and `git diff`, writing `path:line` Major/Minor findings, `APPROVED` or `REQUEST_CHANGES`, and `<!-- review complete -->`. Any subsequent code/test change invalidates `REVIEWED` and requires re-review.
+5. **Acceptance Card & Closure**: Once `REVIEWED`, deliver `05-acceptance/acceptance-card.md` and `walkthrough.md`, pasting the 3–5 item observable Acceptance Card at the end of your reply. Mark `[x] USER VERIFIED` and `· **DONE**` in `sign-off.md` only after explicit user acceptance of the full card.
 
-- 接手任何 task 前先跑 `npm run acps:status`；有已審查未驗收的 task，先貼該 task 的驗收卡、拿到回覆寫進 `sign-off.md`，才能開工。
-- 每個 task 的最後一則訊息以驗收卡結尾（格式見 `records/template/05-acceptance/acceptance-card-template.md`）。
-- 使用者在對話中回覆後，由你更新 `sign-off.md`；你不判定驗收是否通過，但由你落筆（「不代勾」指判定權在使用者，動作由 Agent 落筆）。
-- 驗收 checkbox 只存在於 `sign-off.md`；不要在其他檔案新增。
+## 4. Claude Conventions
 
+- Check gate status with `npm run acps:status`, `npm run acps:status -- task-M001`, or `npm run acps:status -- phase-0-mvp`.
+- Match existing language, framework, and formatting conventions; avoid unnecessary dependencies and preserve comments/documentation integrity.
+- Keep gate checkboxes solely in `03-approval/sign-off.md`.
+- If root `CLAUDE.md` or `.claude/skills/` is updated, run `npm run agent:sync -- --save`.

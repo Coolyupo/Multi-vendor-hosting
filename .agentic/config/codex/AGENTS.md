@@ -1,34 +1,30 @@
 # Codex Environment Guidelines (ACPS)
 
-This project follows the **Agent-Cooperative Project Specification (ACPS)**. Codex must use the active phase specification and task files as the source of truth for coordinated development.
+This repository follows the **Agent-Cooperative Project Specification (ACPS)** for multi-agent engineering.
 
-## Development Flow
+## 1. Dual-Track Workflow & Startup Protocol
 
-1. Read `.agentic/README.md`, the active `.agentic/phases/phase-X/spec.md`, and the assigned task before changing project code.
-2. Create a plan at `.agentic/records/phase-X/01-planning/codex-plan.md` using the planning template.
-3. Self-review the plan against the phase contract, or participate in peer review when multiple coding agents are assigned.
-4. Wait for user authorization in `.agentic/records/phase-X/03-approval/sign-off.md` before implementation.
-5. Modify only files allocated to the assigned task and keep its checklist current.
-6. Run relevant tests, record results in `04-testing/report.md`, and prepare `05-acceptance/walkthrough.md`.
+Read `.agentic/README.md` (and `.agentic/maintenance/README.md` when in Maintenance Track) plus `.agents/skills/acps-session/SKILL.md` (or `.agentic/skills/acps-session/SKILL.md`) before changing project files.
 
-## Parallel Development
+- **Phase Track (`phases/phase-X/`)**: Staged milestone development using `phases/phase-X/spec.md` contracts and phase-level `records/phase-X/03-approval/sign-off.md`.
+- **Maintenance Track (`maintenance/`)**: Ongoing post-phase feature and bugfix development (`task-M001`, `task-M002`…), using per-task isolated records under `.agentic/records/maintenance/task-MNNN/` without creating new numbered Phases or Phase SPECs.
 
-- Treat the active phase `spec.md` as the contract for shared APIs, types, schemas, and mocks.
-- Do not make unapproved changes to shared contracts or files owned by another task.
-- When a dependency is unfinished, implement a mock that follows the documented contract instead of blocking on another agent.
-- Avoid overlapping file edits between agents. Escalate an unavoidable overlap before editing.
+## 2. Mandatory Git Baseline & Pre-Phase Commit Gate
 
-## Codex Conventions
+- **Pre-Phase Commit Reminder**: Before starting any **new Phase** or switching from Phase Track into **Maintenance Track**, check `git status` and **remind the user to run `git commit` first** to lock a clean, zero-drift rollback baseline.
+- **Git Reference**: Reference `git rev-parse HEAD`, `git status`, and `git diff` to record starting baselines, preserve concurrent uncommitted edits in the shared worktree, and audit exact diffs during testing and code review. Do not run `git commit`, `git push`, or destructive resets unless explicitly instructed by the user.
 
-- Use repository-local `AGENTS.md` files for durable Codex instructions; more deeply nested files may add instructions for their subtree.
-- Preserve unrelated user and agent changes in the shared worktree.
-- Prefer focused, reversible edits and verify them with the repository's documented commands.
-- If this active file is changed, run `npm run agent:sync -- --save` to copy it back to `.agentic/config/codex/AGENTS.md`.
+## 3. Core Lifecycle Gates
 
-## Acceptance
+1. **Planning**: Draft an implementation plan ending with `<!-- planning complete -->` (in Maintenance Track, initialize task, plan, and unsigned `sign-off.md` from `.agentic/maintenance/template/`).
+2. **User Approval & Assignment**: **Only the user approves plans and assigns the implementing Agent.** Do not edit product code until both approval and assignment are recorded (`[x] APPROVED` in `03-approval/sign-off.md`).
+3. **Implementation & Testing**: Edit strictly within approved Target Files (single active writer per shared file; mock unfinished dependencies per contract). Run the affected module's documented checks and record actual outputs and Git diff scope in `04-testing/<agent>-report*.md`.
+4. **Independent Code Review**: Write `02-peer-review/review-request*.md` (`<!-- review complete -->`). **A different Agent who did not implement the task** must review `git diff` and test evidence, outputting `path:line` Major/Minor findings, `APPROVED` or `REQUEST_CHANGES`, and `<!-- review complete -->`. Reviewers never modify product code, tasks, or `sign-off.md`. Post-review code/test edits invalidate `REVIEWED`.
+5. **Acceptance Card & Closure**: After review approval, save `05-acceptance/acceptance-card.md` and `walkthrough.md`, ending your message with a 3–5 item observable Acceptance Card. Only explicit user confirmation of the full card permits `[x] USER VERIFIED` and `· **DONE**` in `sign-off.md`.
 
-- 接手任何 task 前先跑 `npm run acps:status`；有已審查未驗收的 task，先貼該 task 的驗收卡、拿到回覆寫進 `sign-off.md`，才能開工。
-- 每個 task 的最後一則訊息以驗收卡結尾（格式見 `records/template/05-acceptance/acceptance-card-template.md`）。
-- 使用者在對話中回覆後，由你更新 `sign-off.md`；你不判定驗收是否通過，但由你落筆（「不代勾」指判定權在使用者，動作由 Agent 落筆）。
-- 驗收 checkbox 只存在於 `sign-off.md`；不要在其他檔案新增。
+## 4. Codex Conventions
 
+- Use `npm run acps:status` (Maintenance default), `-- task-M001`, or `-- phase-0-mvp` to inspect gate status.
+- Repository-local `AGENTS.md` provides durable workspace rules; deeper `AGENTS.md` files may add subtree-specific rules.
+- Prefer focused, reversible edits; keep gate checkboxes solely in `03-approval/sign-off.md`.
+- If root `AGENTS.md` or `.agents/skills/` is edited, run `npm run agent:sync -- --save` to persist back to `.agentic/`.

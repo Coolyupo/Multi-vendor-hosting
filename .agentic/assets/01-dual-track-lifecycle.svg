@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 360" width="1160" height="360">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#131c31"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Card -->
+  <rect x="2" y="2" width="1156" height="356" rx="16" fill="url(#bgGrad)" stroke="#334155" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="32" y="40" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="18" font-weight="700">ACPS 專案雙軌生命週期演進架構（Phase Track &#8594; Maintenance Track）</text>
+  <text x="32" y="64" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" font-size="12.5">每個新階段開工前均強制檢查並提醒使用者執行 git commit，確保跨階段版本零落差、隨時可安全回退</text>
+
+  <!-- Track 1 Group Container -->
+  <rect x="28" y="84" width="664" height="176" rx="12" fill="rgba(56,189,248,0.06)" stroke="#0284c7" stroke-dasharray="6 4" stroke-width="1.5"/>
+  <text x="44" y="108" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', sans-serif" font-size="13" font-weight="700">TRACK 1：Phase Track（階段性開發期 — 介面先行與並行開發）</text>
+
+  <!-- Track 2 Group Container -->
+  <rect x="724" y="84" width="408" height="248" rx="12" fill="rgba(52,211,153,0.06)" stroke="#059669" stroke-dasharray="6 4" stroke-width="1.5"/>
+  <text x="740" y="108" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', sans-serif" font-size="13" font-weight="700">TRACK 2：Maintenance Track（常態維護期）</text>
+
+  <!-- Node G0: Pre-Phase 0 Git Commit -->
+  <rect x="44" y="132" width="130" height="104" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="109" y="158" text-anchor="middle" fill="#fbbf24" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Git Baseline #0</text>
+  <text x="109" y="180" text-anchor="middle" fill="#f1f5f9" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="12.5" font-weight="600">開工前提醒</text>
+  <text x="109" y="198" text-anchor="middle" fill="#fcd34d" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">git commit</text>
+  <text x="109" y="218" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">鎖定初始回退點</text>
+
+  <!-- Arrow G0 -> P0 -->
+  <line x1="174" y1="184" x2="202" y2="184" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Node P0: Phase 0 MVP -->
+  <rect x="206" y="126" width="166" height="116" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="289" y="150" text-anchor="middle" fill="#7dd3fc" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700">phase-0-mvp</text>
+  <text x="289" y="172" text-anchor="middle" fill="#f1f5f9" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="12.5" font-weight="600">MVP 基礎架構</text>
+  <text x="289" y="193" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">• spec.md 共用契約</text>
+  <text x="289" y="210" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">• task-001 ~ task-NNN</text>
+  <text x="289" y="227" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="10.5">Phase 共用 sign-off.md</text>
+
+  <!-- Arrow P0 -> G1 -->
+  <line x1="372" y1="184" x2="400" y2="184" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+  <!-- Node G1: Pre-Phase 1..N Git Commit -->
+  <rect x="404" y="138" width="96" height="92" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="452" y="164" text-anchor="middle" fill="#fbbf24" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11.5" font-weight="700">新階段前</text>
+  <text x="452" y="184" text-anchor="middle" fill="#fcd34d" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">git commit</text>
+  <text x="452" y="206" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="10.5">版本無落差</text>
+
+  <!-- Arrow G1 -> P1 -->
+  <line x1="500" y1="184" x2="526" y2="184" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Node P1: Phase 1..N -->
+  <rect x="530" y="126" width="146" height="116" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="603" y="150" text-anchor="middle" fill="#7dd3fc" font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" font-weight="700">phase-1 .. N</text>
+  <text x="603" y="172" text-anchor="middle" fill="#f1f5f9" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="12.5" font-weight="600">階段功能擴充</text>
+  <text x="603" y="193" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">• 介面先行 + Mock</text>
+  <text x="603" y="210" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">• 多模型並行不撞檔</text>
+  <text x="603" y="227" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="10.5">三關齊全標記 DONE</text>
+
+  <!-- Transition Gate Badge between Track 1 and Track 2 -->
+  <line x1="676" y1="184" x2="740" y2="184" stroke="#34d399" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <rect x="28" y="274" width="664" height="58" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+  <text x="46" y="297" fill="#fbbf24" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="12.5" font-weight="700">&#9889; 軌道切換點（使用者裁示進入常態維護期）：</text>
+  <text x="46" y="317" fill="#cbd5e1" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="12">1. 提醒使用者完成最終階段 git commit 鎖定基線   2. 既有 Phase spec.md 保留作相容基準，不再開新 Phase SPEC</text>
+
+  <!-- Node MT: Maintenance Track -->
+  <rect x="744" y="126" width="368" height="116" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="928" y="150" text-anchor="middle" fill="#6ee7b7" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700">task-M001 &#8594; task-M002 &#8594; task-MNNN</text>
+  <text x="928" y="173" text-anchor="middle" fill="#f1f5f9" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="13" font-weight="600">常態性功能增修與 Bug 修正迴圈</text>
+  <text x="928" y="195" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11.5">• 單調遞增編號、不排 Wave、契約增量直接寫入核可 Plan</text>
+  <text x="928" y="214" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11.5">• 每張單獨立目錄 records/maintenance/task-MNNN/ 與專屬 sign-off.md</text>
+  <text x="928" y="232" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">• 等待驗收不阻擋其他無相依且已核可的 task</text>
+
+  <!-- Node Backlog -->
+  <rect x="744" y="264" width="368" height="52" rx="8" fill="#0f172a" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1.5"/>
+  <text x="928" y="286" text-anchor="middle" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">records/maintenance-backlog.md</text>
+  <text x="928" y="305" text-anchor="middle" fill="#94a3b8" font-family="-apple-system, 'Noto Sans TC', sans-serif" font-size="11">保存使用者裁示延後之需求（僅作需求來源，經使用者指示才轉開 task-MNNN）</text>
+  <line x1="928" y1="264" x2="928" y2="244" stroke="#34d399" stroke-dasharray="3 3" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+</svg>

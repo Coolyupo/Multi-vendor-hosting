@@ -1,50 +1,44 @@
-# Phase [X] Specification: [Phase Name]
+# Phase 0 Specification: Initial MVP Setup
 
-Define the core technical architecture and boundaries for Phase [X]. This spec acts as the single source of truth to enable parallel, unblocked development.
+> **適用範圍**：階段性開發期（Phase Track）起始範例。實際專案開工前，請先依團隊需求修訂本規格，並提醒使用者完成開工前 `git commit` 建立乾淨回退點。
+
+- **Phase ID**: `phase-0-mvp`
+- **Base Git Commit**: `[待開工前確認 git commit 並填入 git rev-parse HEAD]`
+- **Date**: `[YYYY-MM-DD]`
 
 ---
 
 ## 🎯 Phase Goals
-Briefly describe the business and technical goals of this phase.
+Initialize core project layout, shared interfaces, and verification tooling so multiple coding agents can collaborate cleanly.
 
-- [ ] Goal 1
-- [ ] Goal 2
+- [ ] Define initial directory boundaries and build/test commands
+- [ ] Establish shared data/API contracts for Phase 0 tasks
 
 ---
 
 ## 🗺️ Architectural Changes
-Explain structural updates, database migrations, and file layout changes.
 
 ### File Boundary Allocations
-To avoid conflicts, assign directories to specific tasks:
-- `/src/components/foo/` -> Assigned to Task-001 (Agent A)
-- `/src/services/bar/` -> Assigned to Task-002 (Agent B)
+- `/src/` -> Assigned to `task-001` (Primary setup owner)
 
 ---
 
 ## 🔌 API & Module Contracts (Parallel Key)
-Define the interfaces, types, and mock behaviors beforehand.
 
-### TypeScript / Data Interfaces
 ```typescript
-// Define interfaces here to allow parallel development
-export interface ExampleData {
-  id: string;
-  name: string;
+export interface HealthStatus {
+  ok: boolean;
+  version: string;
 }
 ```
 
 ### Mocking Protocol
-- **Service Mock Path**: `/src/services/__mocks__/`
-- **Expected Mock Data**: Define mock JSON structures.
-- **Agent Action**: If Module A depends on Module B (which is not yet implemented), Module A's developer must write mock implementations matching the types above.
+- Unfinished cross-task dependencies must be mocked strictly against the contracts defined in this file rather than editing another task's Target Files.
 
 ---
 
 ## 📋 Task Breakdown & Agents Assignment
-Assign work to different agents. Each agent must have a separate task file under `tasks/`.
 
-| Task ID | Component / Scope | Primary Agent | Status | Dependencies |
+| Task ID | Component / Scope | Primary Agent | Reviewer Agent | Dependencies |
 | :--- | :--- | :--- | :--- | :--- |
-| `task-001` | E.g., Frontend Interface | Claude | Pending | None |
-| `task-002` | E.g., Database & API service | Antigravity | Pending | `task-001` (Interfaces only) |
+| `task-001` | Initial project skeleton & health check | Pending Assignment | Pending Assignment | None |
