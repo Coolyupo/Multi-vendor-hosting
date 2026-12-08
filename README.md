@@ -170,7 +170,30 @@ task-003     ✗        ✗        ✗        -    End-to-End Wiring & Backup Ex
 
 ## 6. 快速上手與日常指令
 
-### 常用 CLI 指令
+### 透過 NPM 一鍵導入與無損升級（`@gurubear/acps`）
+
+支援任何新專案或既有專案（Node.js、Python、Go、Rust 皆可，零外部相依）：
+
+```bash
+# 1. 新專案初始化（預設 Phase Track + phase-0-mvp + Maintenance 備用骨架 + 閱讀器）
+npx @gurubear/acps init --agent claude
+
+# 2. 既有成熟專案導入（直接以 Maintenance Track 開局，不建立 phase-0-mvp 範例）
+npx @gurubear/acps init --track maintenance --agent antigravity
+
+# 3. 一次掛載所有廠牌 Skill（適合 Claude / Antigravity / Codex / Grok 並行協作）
+npx @gurubear/acps init --skills
+
+# 4. 日後框架更新時，無損升級 .agentic/ 工具、Skill、範本與閱讀器（絕對保留既有 phases / tasks / records / backlog）
+npx @gurubear/acps upgrade
+
+# 5. 非 Node.js 專案（無根目錄 package.json）也可直接執行查詢、同步與開啟閱讀器
+npx @gurubear/acps status
+npx @gurubear/acps sync --agent codex
+npx @gurubear/acps viewer
+```
+
+### 專案內常用 CLI 指令（Node.js 專案自動注入 `package.json`）
 
 | 指令 | 用途說明 |
 | :--- | :--- |

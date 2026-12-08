@@ -1,13 +1,24 @@
 {
-  "name": "multi-vendor-hosting-standard",
+  "name": "@gurubear/acps",
   "version": "2.0.0",
-  "description": "Standardized multi-agent collaboration workflow utilizing the Dual-Track Agent-Cooperative Project Specification (ACPS)",
+  "description": "Dual-Track Agent-Cooperative Project Specification (ACPS) CLI & multi-agent collaboration framework",
+  "bin": {
+    "acps": "./bin/acps.js"
+  },
+  "files": [
+    "bin/acps.js",
+    ".agentic/",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "acps:status": "node .agentic/bin/acps-status.js",
     "acps:test": "node --test .agentic/bin/acps-status.test.js .agentic/bin/agent-sync.test.js",
     "agent:sync": "node .agentic/bin/agent-sync.js",
     "agent:skills": "node .agentic/bin/agent-sync.js --skills",
-    "test": "node --test .agentic/bin/acps-status.test.js .agentic/bin/agent-sync.test.js"
+    "test": "node --test .agentic/bin/acps-status.test.js .agentic/bin/agent-sync.test.js bin/acps.test.js"
   },
   "engines": {
     "node": ">=18.0.0"
@@ -17,8 +28,11 @@
     "agentic",
     "multi-agent",
     "coding-agents",
+    "claude-code",
+    "codex",
+    "antigravity",
     "workflow"
   ],
-  "author": "",
+  "author": "gurubear",
   "license": "ISC"
 }
